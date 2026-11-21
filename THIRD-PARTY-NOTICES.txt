@@ -1,0 +1,19 @@
+# Third-party notices
+
+Dhyan Product Options for WooCommerce is licensed under the GNU General Public License v2 or later (see `LICENSE`). It bundles no third-party PHP or JavaScript libraries. It bundles one third-party font, listed below.
+
+## Inter font
+
+The admin screens use the Inter typeface, bundled in `assets/fonts/` (latin subset, weights 400, 500, 600 and 700, WOFF2, unmodified, taken from the `@fontsource/inter` 5.2.8 package, Inter v20).
+
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+Inter is licensed under the SIL Open Font License, Version 1.1. The full licence text is in `assets/fonts/OFL.txt` and at https://openfontlicense.org. The OFL covers only the font files; it does not change the licence of the plugin's code.
+
+## WordPress JavaScript packages
+
+The admin screens use `@wordpress/*` packages (GPL-2.0-or-later). They are loaded from WordPress core at runtime and are not bundled in this plugin.
+
+## Trademarks
+
+"Dhyan Product Options", "Dhyan" and the Dhyan Software logos are trademarks of Dhyan Software Private Limited. The GPL covers the code, not these names or logos.

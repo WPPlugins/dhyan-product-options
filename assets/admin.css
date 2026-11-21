@@ -1,0 +1,2736 @@
+*, ::before, ::after {
+		--tw-border-spacing-x: 0;
+		--tw-border-spacing-y: 0;
+		--tw-translate-x: 0;
+		--tw-translate-y: 0;
+		--tw-rotate: 0;
+		--tw-skew-x: 0;
+		--tw-skew-y: 0;
+		--tw-scale-x: 1;
+		--tw-scale-y: 1;
+		--tw-pan-x:  ;
+		--tw-pan-y:  ;
+		--tw-pinch-zoom:  ;
+		--tw-scroll-snap-strictness: proximity;
+		--tw-gradient-from-position:  ;
+		--tw-gradient-via-position:  ;
+		--tw-gradient-to-position:  ;
+		--tw-ordinal:  ;
+		--tw-slashed-zero:  ;
+		--tw-numeric-figure:  ;
+		--tw-numeric-spacing:  ;
+		--tw-numeric-fraction:  ;
+		--tw-ring-inset:  ;
+		--tw-ring-offset-width: 0px;
+		--tw-ring-offset-color: #fff;
+		--tw-ring-color: rgb(59 130 246 / 0.5);
+		--tw-ring-offset-shadow: 0 0 #0000;
+		--tw-ring-shadow: 0 0 #0000;
+		--tw-shadow: 0 0 #0000;
+		--tw-shadow-colored: 0 0 #0000;
+		--tw-blur:  ;
+		--tw-brightness:  ;
+		--tw-contrast:  ;
+		--tw-grayscale:  ;
+		--tw-hue-rotate:  ;
+		--tw-invert:  ;
+		--tw-saturate:  ;
+		--tw-sepia:  ;
+		--tw-drop-shadow:  ;
+		--tw-backdrop-blur:  ;
+		--tw-backdrop-brightness:  ;
+		--tw-backdrop-contrast:  ;
+		--tw-backdrop-grayscale:  ;
+		--tw-backdrop-hue-rotate:  ;
+		--tw-backdrop-invert:  ;
+		--tw-backdrop-opacity:  ;
+		--tw-backdrop-saturate:  ;
+		--tw-backdrop-sepia:  ;
+		--tw-contain-size:  ;
+		--tw-contain-layout:  ;
+		--tw-contain-paint:  ;
+		--tw-contain-style:  ;
+}
+::backdrop {
+		--tw-border-spacing-x: 0;
+		--tw-border-spacing-y: 0;
+		--tw-translate-x: 0;
+		--tw-translate-y: 0;
+		--tw-rotate: 0;
+		--tw-skew-x: 0;
+		--tw-skew-y: 0;
+		--tw-scale-x: 1;
+		--tw-scale-y: 1;
+		--tw-pan-x:  ;
+		--tw-pan-y:  ;
+		--tw-pinch-zoom:  ;
+		--tw-scroll-snap-strictness: proximity;
+		--tw-gradient-from-position:  ;
+		--tw-gradient-via-position:  ;
+		--tw-gradient-to-position:  ;
+		--tw-ordinal:  ;
+		--tw-slashed-zero:  ;
+		--tw-numeric-figure:  ;
+		--tw-numeric-spacing:  ;
+		--tw-numeric-fraction:  ;
+		--tw-ring-inset:  ;
+		--tw-ring-offset-width: 0px;
+		--tw-ring-offset-color: #fff;
+		--tw-ring-color: rgb(59 130 246 / 0.5);
+		--tw-ring-offset-shadow: 0 0 #0000;
+		--tw-ring-shadow: 0 0 #0000;
+		--tw-shadow: 0 0 #0000;
+		--tw-shadow-colored: 0 0 #0000;
+		--tw-blur:  ;
+		--tw-brightness:  ;
+		--tw-contrast:  ;
+		--tw-grayscale:  ;
+		--tw-hue-rotate:  ;
+		--tw-invert:  ;
+		--tw-saturate:  ;
+		--tw-sepia:  ;
+		--tw-drop-shadow:  ;
+		--tw-backdrop-blur:  ;
+		--tw-backdrop-brightness:  ;
+		--tw-backdrop-contrast:  ;
+		--tw-backdrop-grayscale:  ;
+		--tw-backdrop-hue-rotate:  ;
+		--tw-backdrop-invert:  ;
+		--tw-backdrop-opacity:  ;
+		--tw-backdrop-saturate:  ;
+		--tw-backdrop-sepia:  ;
+		--tw-contain-size:  ;
+		--tw-contain-layout:  ;
+		--tw-contain-paint:  ;
+		--tw-contain-style:  ;
+}
+	/**
+	 * One source of truth for the admin's design tokens.
+	 *
+	 * Tailwind utilities read them from `tailwind.config.js`; `wp-components.css`
+	 * has to be plain CSS to beat @wordpress/components' own rules, so it reads
+	 * them from here instead of repeating hex values. Change a value in
+	 * `tailwind.config.js` and both sides follow.
+	 */
+	.saue-admin {
+		--saue-ui-primary: #00A3A3;
+		--saue-ui-primary-text: #007A7A;
+		--saue-ui-primary-strong: #006666;
+		--saue-ui-primary-soft: #EFFAFB;
+		--saue-ui-foreground: #0F172A;
+		--saue-ui-muted: #5B6B82;
+		--saue-ui-border: #E2E8F0;
+		--saue-ui-border-strong: #CBD5E1;
+		--saue-ui-surface: #F8FAFC;
+		--saue-ui-danger: #EF4444;
+		--saue-ui-danger-text: #B91C1C;
+		--saue-ui-warning-text: #B45309;
+		--saue-ui-success-text: #047857;
+
+		--saue-ui-radius-control: 0.625rem;
+		--saue-ui-radius-card: 12px;
+		--saue-ui-control-height: 2.75rem;
+		--saue-ui-shadow-control: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+		/* Focus follows the user's wp-admin colour scheme, so the plugin looks
+		   like part of their WordPress rather than a island of teal. */
+		--saue-ui-focus: var(--wp-admin-theme-color, #00a3a3);
+		--saue-ui-focus-ring: 0 0 0 3px rgb(0 163 163 / 0.18);
+		--saue-ui-focus-ring: 0 0 0 3px color-mix(in srgb, var(--saue-ui-focus) 22%, transparent);
+		font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
+		font-size: 0.9375rem;
+		line-height: 1.625;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	/* Honour the operating system's reduced-motion setting everywhere. */
+	@media (prefers-reduced-motion: reduce) {
+		.saue-admin *,
+		.saue-admin *::before,
+		.saue-admin *::after {
+			animation-duration: 0.001ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.001ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+
+	.saue-admin #wpbody-content .wrap {
+		margin: 0;
+		max-width: none;
+	}
+
+	.saue-admin h1,
+	.saue-admin h2,
+	.saue-admin h3 {
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.container {
+		width: 100%;
+}
+@media (min-width: 640px) {
+		.container {
+				max-width: 640px;
+		}
+}
+@media (min-width: 768px) {
+		.container {
+				max-width: 768px;
+		}
+}
+@media (min-width: 1024px) {
+		.container {
+				max-width: 1024px;
+		}
+}
+@media (min-width: 1280px) {
+		.container {
+				max-width: 1280px;
+		}
+}
+@media (min-width: 1536px) {
+		.container {
+				max-width: 1536px;
+		}
+}
+.saue-admin-shell {
+		margin-left: auto;
+		margin-right: auto;
+		max-width: 1120px;
+		padding-left: 0.5rem;
+		padding-right: 0.5rem;
+		padding-bottom: 3rem;
+		padding-top: 0.25rem;
+}
+/* ---- Brand bar: the one place the product is named on every screen ---- */
+.saue-brandbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		-moz-column-gap: 0.75rem;
+		     column-gap: 0.75rem;
+		row-gap: 0.5rem;
+		padding-bottom: 0.75rem;
+		padding-top: 0.25rem;
+}
+.saue-brandbar__brand {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		border-radius: 0.375rem;
+		text-decoration-line: none;
+}
+/* 34 px: inside the 28–36 px range docs/BRANDING.md sets for the plugin admin. */
+.saue-brandbar__logo {
+		display: block;
+		height: 34px;
+		width: auto;
+		-o-object-fit: contain;
+		   object-fit: contain;
+		max-width: 200px;
+}
+.saue-brandbar__vendor {
+		display: none;
+		border-width: 0px;
+		border-inline-start-width: 1px;
+		border-style: solid;
+		--tw-border-opacity: 1;
+		border-color: rgb(203 213 225 / var(--tw-border-opacity, 1));
+		padding-top: 0.125rem;
+		padding-bottom: 0.125rem;
+		padding-inline-start: 0.75rem;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		line-height: 1;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+@media (min-width: 640px) {
+		.saue-brandbar__vendor {
+				display: inline;
+		}
+}
+.saue-brandbar__meta {
+		margin-inline-start: auto;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		-moz-column-gap: 1rem;
+		     column-gap: 1rem;
+		row-gap: 0.25rem;
+}
+.saue-brandbar__link {
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 500;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+		text-decoration-line: none;
+}
+.saue-brandbar__link:hover {
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+}
+/* ---- Plugin tab bar: mirrors the six wp-admin submenu pages ---- */
+.saue-tabs {
+		margin-left: -0.5rem;
+		margin-right: -0.5rem;
+		margin-bottom: 1.75rem;
+		overflow-x: auto;
+		border-bottom-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		padding-left: 0.5rem;
+		padding-right: 0.5rem;
+}
+.saue-tabs__list {
+		margin: 0px;
+		display: flex;
+		list-style-type: none;
+		gap: 0.25rem;
+		padding: 0px;
+}
+.saue-tabs__item {
+		margin: 0px;
+		flex-shrink: 0;
+}
+.saue-tab {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		white-space: nowrap;
+		border-bottom-width: 2px;
+		border-color: transparent;
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
+		padding-top: 0.625rem;
+		padding-bottom: 0.625rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 500;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+		text-decoration-line: none;
+		transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-tab:hover {
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-tab.is-current {
+		--tw-border-opacity: 1;
+		border-color: rgb(0 163 163 / var(--tw-border-opacity, 1));
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+}
+.saue-tab__icon {
+		line-height: 1.5rem;
+		line-height: 1;
+		width: 1em;
+		height: 1em;
+		font-size: 1rem;
+}
+/* ---- Page header ---- */
+.saue-page-header {
+		margin-bottom: 1.5rem;
+}
+/* Dashicons arrows are drawn left-to-right; "back" points the other way in
+	   a right-to-left admin. rtlcss cannot flip a glyph, so do it here. */
+[dir='rtl'] .saue-page-header__back .dashicons {
+		transform: scaleX(-1);
+	}
+.saue-page-header__back {
+		margin-bottom: 0.5rem;
+		display: inline-flex;
+		cursor: pointer;
+		align-items: center;
+		gap: 0.25rem;
+		border-width: 0px;
+		background-color: transparent;
+		padding: 0px;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 500;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-page-header__back:hover {
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+}
+.saue-page-header__main {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+}
+@media (min-width: 640px) {
+		.saue-page-header__main {
+				flex-direction: row;
+				align-items: flex-start;
+				justify-content: space-between;
+		}
+}
+.saue-page-header__text {
+		min-width: 0px;
+}
+.saue-page-header__actions {
+		display: flex;
+		flex-shrink: 0;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+}
+.saue-page-header__title {
+		margin: 0px;
+		font-size: 1.625rem;
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: -0.025em;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-page-header__desc {
+		margin-bottom: 0px;
+		margin-top: 0.375rem;
+		max-width: 42rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		line-height: 1.625;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+/* ---- Summary strip (replaces four tall stat cards) ---- */
+.saue-summary {
+		margin: 0px;
+		margin-bottom: 1.25rem;
+		display: flex;
+		flex-wrap: wrap;
+		-moz-column-gap: 2rem;
+		     column-gap: 2rem;
+		row-gap: 0.75rem;
+		border-radius: 12px;
+		border-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		padding-left: 1.25rem;
+		padding-right: 1.25rem;
+		padding-top: 1rem;
+		padding-bottom: 1rem;
+		--tw-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+		--tw-shadow-colored: 0 1px 3px var(--tw-shadow-color), 0 1px 2px var(--tw-shadow-color);
+		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.saue-summary__item {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+}
+.saue-summary dt {
+		order: 2;
+		margin: 0px;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 500;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-summary dd {
+		order: 1;
+		margin: 0px;
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+		font-weight: 700;
+		--tw-numeric-spacing: tabular-nums;
+		font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+/* ---- Filter row above the list ---- */
+.saue-listbar {
+		margin-bottom: 0.75rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+}
+.saue-listbar__filter {
+		width: 11rem;
+}
+.saue-listbar__search {
+		width: 100%;
+}
+@media (min-width: 640px) {
+		.saue-listbar__search {
+				width: 18rem;
+		}
+}
+.saue-listbar__count {
+		margin: 0px;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+@media (min-width: 640px) {
+		.saue-listbar__count {
+				margin-inline-start: auto;
+		}
+}
+.saue-listbar__hint {
+		margin-bottom: 0.5rem;
+		margin-top: 0px;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+/* ---- Group list ---- */
+.saue-list {
+		overflow: hidden;
+		border-radius: 12px;
+		border-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		--tw-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+		--tw-shadow-colored: 0 1px 3px var(--tw-shadow-color), 0 1px 2px var(--tw-shadow-color);
+		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.saue-list__head,
+	.saue-list__row {
+		display: grid;
+		align-items: center;
+		-moz-column-gap: 1rem;
+		     column-gap: 1rem;
+		padding-left: 1rem;
+		padding-right: 1rem;
+		padding-top: 0.75rem;
+		padding-bottom: 0.75rem;
+		grid-template-columns: minmax(0, 1fr);
+}
+.saue-list__head {
+		display: none;
+		border-bottom-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1));
+		padding-top: 0.625rem;
+		padding-bottom: 0.625rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.025em;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-list__row {
+		row-gap: 0.5rem;
+		border-bottom-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-list__row:last-child {
+		border-bottom-width: 0px;
+}
+.saue-list__row:hover {
+		background-color: rgb(248 250 252 / 0.7);
+}
+.saue-list__row.is-dragging {
+		opacity: 0.5;
+}
+.saue-list__row.is-drop-target {
+		box-shadow: inset 0 2px 0 0 #00A3A3;
+	}
+/* The handle only exists where there is room to drag: hidden on a phone,
+	   where the overflow menu's Move up / Move down do the same job. */
+.saue-list__col--handle {
+		display: none;
+		align-items: center;
+}
+@media (min-width: 768px) {
+		.saue-list__col--handle {
+				display: flex;
+		}
+}
+.saue-list__handle {
+		cursor: grab;
+		--tw-text-opacity: 1;
+		color: rgb(203 213 225 / var(--tw-text-opacity, 1));
+		transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-list__handle:hover {
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-list__handle:active {
+		cursor: grabbing;
+}
+.saue-list__title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+}
+.saue-list__name {
+		cursor: pointer;
+		border-width: 0px;
+		background-color: transparent;
+		padding: 0px;
+		text-align: left;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+		text-underline-offset: 2px;
+}
+.saue-list__name:hover {
+		text-decoration-line: underline;
+}
+.saue-list__desc {
+		margin-bottom: 0px;
+		margin-top: 0.125rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		line-height: 1.375;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-list__col--num {
+		--tw-numeric-spacing: tabular-nums;
+		font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
+}
+.saue-list__col--scope,
+	.saue-list__col--num {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-list__col--actions {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 0.25rem;
+}
+/* Stacked rows on a phone: each cell labels itself. */
+.saue-list__col--scope::before,
+	.saue-list__col--num::before {
+		content: attr(data-label) ': ';
+		font-weight: 500;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+	}
+@media (min-width: 768px) {
+		.saue-list__head,
+		.saue-list__row {
+			grid-template-columns: 1.75rem minmax(0, 1fr) 9rem 4.5rem 4.5rem 3.5rem 7.5rem;
+		}
+
+		.saue-list__row {
+				row-gap: 0px;
+				padding-top: 0.875rem;
+				padding-bottom: 0.875rem;
+		}
+
+		.saue-list__head {
+				display: grid;
+		}
+
+		.saue-list__col--num {
+				text-align: center;
+		}
+
+		.saue-list__col--scope::before,
+		.saue-list__col--num::before {
+			content: none;
+		}
+
+		.saue-list__col--actions {
+				justify-content: flex-end;
+		}
+	}
+.saue-list-empty {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
+		border-radius: 12px;
+		border-width: 1px;
+		border-style: dashed;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		padding-left: 1.25rem;
+		padding-right: 1.25rem;
+		padding-top: 2rem;
+		padding-bottom: 2rem;
+}
+.saue-list-empty__title {
+		margin: 0px;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-card {
+		border-radius: 12px;
+		border-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		--tw-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+		--tw-shadow-colored: 0 1px 3px var(--tw-shadow-color), 0 1px 2px var(--tw-shadow-color);
+		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+		transition-property: box-shadow;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-card__body {
+		padding: 1.25rem;
+}
+@media (min-width: 640px) {
+		.saue-card__body {
+				padding: 1.5rem;
+		}
+}
+.saue-card__header {
+		border-bottom-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		background-color: rgb(248 250 252 / 0.6);
+		padding-left: 1.25rem;
+		padding-right: 1.25rem;
+		padding-top: 1rem;
+		padding-bottom: 1rem;
+}
+.saue-card__title {
+		margin: 0px;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+/**
+	 * Settings sections read as two columns on a wide screen: what the section
+	 * is on the left, the controls on the right.
+	 */
+.saue-form-section {
+		border-radius: 12px;
+		border-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		--tw-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+		--tw-shadow-colored: 0 1px 3px var(--tw-shadow-color), 0 1px 2px var(--tw-shadow-color);
+		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+		transition-property: box-shadow;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+		margin-bottom: 1.25rem;
+		overflow: hidden;
+}
+.saue-form-section__intro {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		border-bottom-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		background-color: rgb(248 250 252 / 0.6);
+		padding-left: 1.25rem;
+		padding-right: 1.25rem;
+		padding-top: 1rem;
+		padding-bottom: 1rem;
+}
+@media (min-width: 640px) {
+		.saue-form-section__intro {
+				flex-direction: row;
+				align-items: center;
+				justify-content: space-between;
+		}
+}
+.saue-form-section__intro-text {
+		min-width: 0px;
+}
+.saue-form-section__actions {
+		display: flex;
+		flex-shrink: 0;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+}
+.saue-form-section__title {
+		margin: 0px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-form-section__icon {
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+}
+.saue-form-section__count {
+		display: inline-flex;
+		height: 1.25rem;
+		min-width: 1.25rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 9999px;
+		background-color: rgb(0 163 163 / 0.1);
+		padding-left: 0.375rem;
+		padding-right: 0.375rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(0 102 102 / var(--tw-text-opacity, 1));
+}
+.saue-form-section__desc {
+		margin-bottom: 0px;
+		margin-top: 0.25rem;
+		max-width: 65ch;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		line-height: 1.625;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-form-section__fields {
+		padding: 1.25rem;
+}
+/* Wide screens: the intro moves beside the controls instead of above them. */
+@media (min-width: 1100px) {
+		.saue-form-section {
+				display: grid;
+			grid-template-columns: 15rem minmax(0, 1fr);
+		}
+
+		.saue-form-section__intro {
+				flex-direction: column;
+				align-items: flex-start;
+				justify-content: flex-start;
+				border-bottom-width: 0px;
+				border-inline-end-width: 1px;
+				--tw-border-opacity: 1;
+				border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+				padding-top: 1.5rem;
+				padding-bottom: 1.5rem;
+				padding-inline-start: 1.5rem;
+		}
+
+		.saue-form-section__actions {
+				margin-top: 0.25rem;
+		}
+
+		/* The shell is already capped at 1120 px, so the controls fill the
+		   card instead of leaving an empty strip on the right. */
+		.saue-form-section__fields {
+				padding: 1.5rem;
+		}
+	}
+/* The Fields list is a list of cards, not a form: it keeps the full width. */
+.saue-form-section--fields .saue-form-section__fields {
+		max-width: none;
+		background-color: rgb(248 250 252 / 0.4);
+		padding: 1rem;
+}
+@media (min-width: 640px) {
+		.saue-form-section--fields .saue-form-section__fields {
+				padding: 1.25rem;
+		}
+}
+@media (min-width: 1100px) {
+		.saue-form-section--fields {
+				display: block;
+		}
+
+		.saue-form-section--fields .saue-form-section__intro {
+				flex-direction: row;
+				align-items: center;
+				justify-content: space-between;
+				border-bottom-width: 1px;
+				border-inline-end-width: 0px;
+				--tw-border-opacity: 1;
+				border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+				padding-left: 1.25rem;
+				padding-right: 1.25rem;
+				padding-top: 1rem;
+				padding-bottom: 1rem;
+		}
+	}
+.saue-field-card-wrap {
+		margin-bottom: 0.75rem;
+		transition-property: box-shadow;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-field-card-wrap.is-drop-target {
+		border-radius: 12px;
+		--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+		--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+		box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+		--tw-ring-color: rgb(0 163 163 / 0.3);
+}
+.saue-field-card-wrap.is-dragging {
+		opacity: 0.6;
+}
+.saue-field-card {
+		position: relative;
+		overflow: hidden;
+		border-radius: 12px;
+		border-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		--tw-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+		--tw-shadow-colored: 0 1px 3px var(--tw-shadow-color), 0 1px 2px var(--tw-shadow-color);
+		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+		transition-property: box-shadow;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-field-card::before {
+		content: '';
+		position: absolute;
+		bottom: 0px;
+		left: 0px;
+		top: 0px;
+		width: 0.25rem;
+		background-color: rgb(0 163 163 / 0.6);
+	}
+.saue-field-card:hover {
+		--tw-shadow: 0 8px 24px -8px rgba(0, 163, 163, 0.18);
+		--tw-shadow-colored: 0 8px 24px -8px var(--tw-shadow-color);
+		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.saue-field-card-wrap .saue-field-card {
+		margin-bottom: 0px;
+}
+.saue-field-card__head {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding-top: 0.5rem;
+		padding-bottom: 0.5rem;
+		padding-inline-end: 0.5rem;
+		padding-inline-start: 0.625rem;
+}
+.saue-field-card.is-open .saue-field-card__head {
+		border-bottom-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		background-color: rgb(248 250 252 / 0.6);
+}
+/* The whole middle of the row is the disclosure control. */
+.saue-field-card__disclosure {
+		display: flex;
+		min-width: 0px;
+		flex: 1 1 0%;
+		cursor: pointer;
+		flex-wrap: wrap;
+		align-items: center;
+		-moz-column-gap: 0.75rem;
+		     column-gap: 0.75rem;
+		row-gap: 0.25rem;
+		border-width: 0px;
+		background-color: transparent;
+		padding-left: 0.25rem;
+		padding-right: 0.25rem;
+		padding-top: 0.375rem;
+		padding-bottom: 0.375rem;
+		text-align: start;
+}
+.saue-field-card__chevron {
+		margin-inline-start: auto;
+		flex-shrink: 0;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+		transition-property: transform;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-field-card.is-open .saue-field-card__chevron {
+		--tw-rotate: 180deg;
+		transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.saue-field-card__summary {
+		font-size: 0.75rem;
+		line-height: 1rem;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+/* ---- Field tabs ---- */
+.saue-field-tabs__list {
+		display: flex;
+		gap: 0.25rem;
+		overflow-x: auto;
+		border-bottom-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
+		padding-top: 0.25rem;
+}
+.saue-field-tabs__tab {
+		position: relative;
+		height: 2.25rem;
+		flex-shrink: 0;
+		cursor: pointer;
+		white-space: nowrap;
+		border-width: 0px;
+		background-color: transparent;
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 500;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-field-tabs__tab:hover {
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-field-tabs__tab.is-active {
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+		box-shadow: inset 0 -2px 0 0 #00A3A3;
+}
+.saue-field-tabs__panel {
+		padding: 1rem;
+}
+@media (min-width: 640px) {
+		.saue-field-tabs__panel {
+				padding: 1.25rem;
+		}
+}
+/* One rhythm between the blocks in a tab, whatever each block is. */
+.saue-field-tabs__panel > * + * {
+		margin-top: 1.25rem;
+}
+.saue-field-card__index {
+		display: flex;
+		height: 1.5rem;
+		width: 1.5rem;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		border-radius: 9999px;
+		background-color: rgb(0 163 163 / 0.1);
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 700;
+		--tw-text-opacity: 1;
+		color: rgb(0 102 102 / var(--tw-text-opacity, 1));
+}
+.saue-field-card__tags {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem;
+}
+.saue-field-type-pill {
+		display: inline-flex;
+		align-items: center;
+		border-radius: 9999px;
+		--tw-bg-opacity: 1;
+		background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1));
+		padding-left: 0.5rem;
+		padding-right: 0.5rem;
+		padding-top: 0.125rem;
+		padding-bottom: 0.125rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 500;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+		--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+		--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+		box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+		--tw-ring-opacity: 1;
+		--tw-ring-color: rgb(226 232 240 / var(--tw-ring-opacity, 1));
+}
+.saue-field-required-pill {
+		display: inline-flex;
+		align-items: center;
+		border-radius: 9999px;
+		background-color: rgb(245 158 11 / 0.1);
+		padding-left: 0.5rem;
+		padding-right: 0.5rem;
+		padding-top: 0.125rem;
+		padding-bottom: 0.125rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(146 64 14 / var(--tw-text-opacity, 1));
+}
+.saue-field-card__drag {
+		display: flex;
+		height: 2rem;
+		width: 1.5rem;
+		flex-shrink: 0;
+		cursor: grab;
+		align-items: center;
+		justify-content: center;
+		border-width: 0px;
+		background-color: transparent;
+		padding: 0px;
+		line-height: 1;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+		transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-field-card__drag:hover {
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+}
+.saue-field-card__drag:active {
+		cursor: grabbing;
+}
+.saue-field-card__title {
+		min-width: 0px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-field-card__actions {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 0.125rem;
+}
+.saue-field-card__body {
+		padding-bottom: 0.25rem;
+}
+.saue-fields-empty {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+		border-radius: 0.5rem;
+		border-width: 1px;
+		border-style: dashed;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		padding-left: 1.5rem;
+		padding-right: 1.5rem;
+		padding-top: 2.5rem;
+		padding-bottom: 2.5rem;
+		text-align: center;
+}
+.saue-fields-empty__icon {
+		margin-bottom: 0.25rem;
+		display: flex;
+		height: 3rem;
+		width: 3rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0.75rem;
+		--tw-bg-opacity: 1;
+		background-color: rgb(239 250 251 / var(--tw-bg-opacity, 1));
+		font-size: 1.25rem;
+		line-height: 1.75rem;
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+}
+.saue-fields-empty__title {
+		font-size: 1rem;
+		line-height: 1.5rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-fields-empty__text {
+		margin-bottom: 0.75rem;
+		max-width: 24rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-actions-bar {
+		position: sticky;
+		bottom: 0px;
+		z-index: 10;
+		margin-left: -0.5rem;
+		margin-right: -0.5rem;
+		margin-top: 2rem;
+		border-top-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		background-color: rgb(255 255 255 / 0.95);
+		padding-left: 1rem;
+		padding-right: 1rem;
+		padding-top: 1rem;
+		padding-bottom: 1rem;
+		--tw-backdrop-blur: blur(4px);
+		backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+@media (min-width: 640px) {
+		.saue-actions-bar {
+				margin-left: 0px;
+				margin-right: 0px;
+				border-radius: 12px;
+				border-width: 1px;
+				--tw-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+				--tw-shadow-colored: 0 1px 3px var(--tw-shadow-color), 0 1px 2px var(--tw-shadow-color);
+				box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+		}
+}
+.saue-actions-bar__inner {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+}
+.saue-badge {
+		display: inline-flex;
+		align-items: center;
+		border-radius: 9999px;
+		padding-left: 0.625rem;
+		padding-right: 0.625rem;
+		padding-top: 0.125rem;
+		padding-bottom: 0.125rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.025em;
+}
+.saue-badge--active {
+		background-color: rgb(16 185 129 / 0.1);
+		--tw-text-opacity: 1;
+		color: rgb(4 120 87 / var(--tw-text-opacity, 1));
+}
+.saue-badge--draft {
+		--tw-bg-opacity: 1;
+		background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1));
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+		--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+		--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+		box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+		--tw-ring-opacity: 1;
+		--tw-ring-color: rgb(226 232 240 / var(--tw-ring-opacity, 1));
+}
+.saue-badge--inactive {
+		background-color: rgb(239 68 68 / 0.1);
+		--tw-text-opacity: 1;
+		color: rgb(185 28 28 / var(--tw-text-opacity, 1));
+}
+.saue-badge--plan {
+		background-color: rgb(0 163 163 / 0.1);
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+}
+.saue-stat-card {
+		position: relative;
+		overflow: hidden;
+		border-radius: 12px;
+		border-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		--tw-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+		--tw-shadow-colored: 0 1px 3px var(--tw-shadow-color), 0 1px 2px var(--tw-shadow-color);
+		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+		transition-property: all;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-stat-card::before {
+		content: '';
+		position: absolute;
+		left: 0px;
+		right: 0px;
+		top: 0px;
+		height: 0.25rem;
+		background-color: rgb(0 163 163 / 0.7);
+	}
+.saue-stat-card:hover {
+		--tw-translate-y: -0.125rem;
+		transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+		--tw-shadow: 0 8px 24px -8px rgba(0, 163, 163, 0.18);
+		--tw-shadow-colored: 0 8px 24px -8px var(--tw-shadow-color);
+		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.saue-stat-card__label {
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.025em;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-stat-card__value {
+		margin-top: 0.5rem;
+		font-size: 1.875rem;
+		line-height: 2.25rem;
+		font-weight: 700;
+		letter-spacing: -0.025em;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-stat-card__hint {
+		margin-top: 0.25rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-empty {
+		border-radius: 12px;
+		border-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		--tw-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+		--tw-shadow-colored: 0 1px 3px var(--tw-shadow-color), 0 1px 2px var(--tw-shadow-color);
+		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+		transition-property: box-shadow;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-empty__body {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding-left: 1.5rem;
+		padding-right: 1.5rem;
+		padding-top: 3.5rem;
+		padding-bottom: 3.5rem;
+		text-align: center;
+}
+.saue-empty__icon {
+		margin-bottom: 1rem;
+		display: flex;
+		height: 3.5rem;
+		width: 3.5rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 1rem;
+		--tw-bg-opacity: 1;
+		background-color: rgb(239 250 251 / var(--tw-bg-opacity, 1));
+		line-height: 2rem;
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+		font-size: 1.5rem;
+}
+.saue-empty--error .saue-empty__icon {
+		background-color: rgb(245 158 11 / 0.1);
+		--tw-text-opacity: 1;
+		color: rgb(146 64 14 / var(--tw-text-opacity, 1));
+}
+.saue-empty__mark {
+		margin-bottom: 1.25rem;
+		height: 3rem;
+		width: 3rem;
+		opacity: 0.9;
+}
+.saue-empty__title {
+		margin: 0px;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-empty__text {
+		margin-bottom: 0px;
+		margin-top: 0.5rem;
+		max-width: 28rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		line-height: 1.625;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-empty__actions {
+		margin-top: 1.5rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+}
+.saue-toolbar {
+		margin-bottom: 1.5rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+}
+/* A quiet disclosure for reference material that must stay available but
+	   should not sit on the page as a banner. */
+/* ---- A/B results table ---- */
+/* ---- Colour swatches (Appearance) ---- */
+.saue-color-grid {
+		display: grid;
+		gap: 1rem;
+}
+@media (min-width: 640px) {
+		.saue-color-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+}
+@media (min-width: 1024px) {
+		.saue-color-grid {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+}
+.saue-color-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.375rem;
+}
+.saue-color-field__label {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		line-height: 1.25;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-color-field__swatch {
+		display: flex;
+		width: 100%;
+		cursor: pointer;
+		align-items: center;
+		gap: 0.625rem;
+		border-radius: 0.625rem;
+		border-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		padding-left: 0.625rem;
+		padding-right: 0.625rem;
+		padding-top: 0.5rem;
+		padding-bottom: 0.5rem;
+		text-align: start;
+		transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+}
+.saue-color-field__swatch:hover {
+		--tw-border-opacity: 1;
+		border-color: rgb(203 213 225 / var(--tw-border-opacity, 1));
+}
+.saue-color-field__swatch {
+		box-shadow: var(--saue-ui-shadow-control);
+	}
+.saue-color-field__chip {
+		height: 1.5rem;
+		width: 1.5rem;
+		flex-shrink: 0;
+		border-radius: 0.375rem;
+		--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+		--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+		box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+		--tw-ring-inset: inset;
+		--tw-ring-color: rgb(0 0 0 / 0.1);
+}
+/* Hex codes, licence keys and cookie names are always written left to right,
+	   whichever way the admin reads. */
+/*rtl:ignore*/
+.saue-color-field__value,
+	.saue-note__body code,
+	.saue-admin code {
+		direction: ltr;
+		unicode-bidi: isolate;
+	}
+.saue-color-field__value {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		--tw-numeric-spacing: tabular-nums;
+		font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction);
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-color-field__panel {
+		width: 17rem;
+		padding: 0.75rem;
+}
+/* ---- Help screen ---- */
+.saue-hero {
+		margin-bottom: 1.5rem;
+		overflow: hidden;
+		border-radius: 12px;
+}
+.saue-hero__art {
+		display: block;
+		height: 6.5rem;
+		width: 100%;
+		-o-object-fit: cover;
+		   object-fit: cover;
+}
+@media (min-width: 640px) {
+		.saue-hero__art {
+				height: 9.5rem;
+		}
+}
+.saue-hero__art {
+		-o-object-position: center;
+		   object-position: center;
+	}
+.saue-help-grid {
+		margin-bottom: 1.5rem;
+		display: grid;
+		gap: 1rem;
+}
+@media (min-width: 640px) {
+		.saue-help-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+}
+@media (min-width: 1024px) {
+		.saue-help-grid {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+}
+.saue-help-card {
+		border-radius: 12px;
+		border-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		--tw-bg-opacity: 1;
+		background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+		--tw-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+		--tw-shadow-colored: 0 1px 3px var(--tw-shadow-color), 0 1px 2px var(--tw-shadow-color);
+		box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+		transition-property: box-shadow;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 150ms;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1.25rem;
+}
+.saue-help-card__icon {
+		margin-bottom: 0.25rem;
+		display: flex;
+		height: 2.25rem;
+		width: 2.25rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0.5rem;
+		--tw-bg-opacity: 1;
+		background-color: rgb(239 250 251 / var(--tw-bg-opacity, 1));
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+		font-size: 1.125rem;
+}
+.saue-help-card__title {
+		margin: 0px;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-help-card__body {
+		margin-bottom: 0.25rem;
+		margin-top: 0px;
+		flex: 1 1 0%;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		line-height: 1.625;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-steps__list {
+		margin: 0px;
+		list-style-type: none;
+		padding: 1.25rem;
+}
+@media (min-width: 640px) {
+		.saue-steps__list {
+				padding: 1.5rem;
+		}
+}
+.saue-steps__item {
+		margin: 0px;
+		display: flex;
+		gap: 1rem;
+		border-top-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+		padding-top: 1.25rem;
+}
+.saue-steps__item:first-child {
+		border-top-width: 0px;
+		padding-top: 0px;
+}
+.saue-steps__item+.\[\&\+\&\]\:mt-5 {
+		margin-top: 1.25rem;
+}
+.saue-steps__number {
+		display: flex;
+		height: 1.75rem;
+		width: 1.75rem;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		border-radius: 9999px;
+		--tw-bg-opacity: 1;
+		background-color: rgb(239 250 251 / var(--tw-bg-opacity, 1));
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 700;
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+		--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+		--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+		box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+		--tw-ring-color: rgb(0 163 163 / 0.15);
+}
+.saue-steps__text {
+		min-width: 0px;
+}
+.saue-steps__title {
+		margin: 0px;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.saue-steps__body {
+		margin-bottom: 0.5rem;
+		margin-top: 0.25rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		line-height: 1.625;
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.saue-help-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 600;
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+		text-decoration-line: none;
+}
+.saue-help-link:hover {
+		text-decoration-line: underline;
+}
+.saue-template-list {
+		margin: 0px;
+		list-style-type: none;
+}
+.saue-template-list > :not([hidden]) ~ :not([hidden]) {
+		--tw-divide-y-reverse: 0;
+		border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+		border-bottom-width: calc(1px * var(--tw-divide-y-reverse));
+		--tw-divide-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-divide-opacity, 1));
+}
+.saue-template-list {
+		border-radius: 0.5rem;
+		border-width: 1px;
+		--tw-border-opacity: 1;
+		border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+}
+.saue-template-list__item {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-left: 1rem;
+		padding-right: 1rem;
+		padding-top: 1rem;
+		padding-bottom: 1rem;
+}
+.saue-badge--template {
+		--tw-bg-opacity: 1;
+		background-color: rgb(239 250 251 / var(--tw-bg-opacity, 1));
+		--tw-text-opacity: 1;
+		color: rgb(0 122 122 / var(--tw-text-opacity, 1));
+		--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+		--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+		box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+		--tw-ring-color: rgb(0 163 163 / 0.2);
+}
+.visible {
+		visibility: visible;
+}
+.invisible {
+		visibility: hidden;
+}
+.static {
+		position: static;
+}
+.fixed {
+		position: fixed;
+}
+.absolute {
+		position: absolute;
+}
+.relative {
+		position: relative;
+}
+.\!mb-0 {
+		margin-bottom: 0px !important;
+}
+.mb-3 {
+		margin-bottom: 0.75rem;
+}
+.mb-4 {
+		margin-bottom: 1rem;
+}
+.ml-2 {
+		margin-left: 0.5rem;
+}
+.mt-4 {
+		margin-top: 1rem;
+}
+.block {
+		display: block;
+}
+.inline {
+		display: inline;
+}
+.flex {
+		display: flex;
+}
+.table {
+		display: table;
+}
+.grid {
+		display: grid;
+}
+.contents {
+		display: contents;
+}
+.hidden {
+		display: none;
+}
+.max-w-prose {
+		max-width: 65ch;
+}
+.flex-col {
+		flex-direction: column;
+}
+.items-center {
+		align-items: center;
+}
+.justify-center {
+		justify-content: center;
+}
+.truncate {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+}
+.border {
+		border-width: 1px;
+}
+.py-16 {
+		padding-top: 4rem;
+		padding-bottom: 4rem;
+}
+.py-4 {
+		padding-top: 1rem;
+		padding-bottom: 1rem;
+}
+.text-center {
+		text-align: center;
+}
+.text-sm {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+}
+.font-normal {
+		font-weight: 400;
+}
+.font-semibold {
+		font-weight: 600;
+}
+.lowercase {
+		text-transform: lowercase;
+}
+.text-foreground {
+		--tw-text-opacity: 1;
+		color: rgb(15 23 42 / var(--tw-text-opacity, 1));
+}
+.text-muted {
+		--tw-text-opacity: 1;
+		color: rgb(91 107 130 / var(--tw-text-opacity, 1));
+}
+.ring {
+		--tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+		--tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+		box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+.filter {
+		filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
+/**
+ * WordPress @wordpress/components overrides for Dhyan Product Options admin.
+ * Plain CSS (not Tailwind @apply) so rules survive the build and beat wp-components.
+ */
+
+/* ── Page canvas ── */
+body.saue-admin-page #wpcontent,
+body.saue-admin-page #wpbody-content {
+	background: #f1f5f9 !important;
+}
+
+body.saue-admin-page .wrap.saue-admin > h1 {
+	display: none;
+}
+
+.saue-admin.wrap {
+	margin-top: 12px;
+}
+
+/* ── Form field spacing ── */
+.saue-admin .saue-form-field {
+	margin-bottom: 0;
+}
+
+.saue-admin .saue-form-field .components-base-control,
+.saue-admin .saue-form-field .components-input-control {
+	margin-bottom: 0 !important;
+}
+
+.saue-admin .saue-form-grid {
+	display: grid;
+	gap: 1.25rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+	.saue-admin .saue-form-grid--2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.saue-admin .saue-form-grid__full {
+	grid-column: 1 / -1;
+}
+
+/* ── Labels ── */
+.saue-admin .components-base-control__label,
+.saue-admin .components-input-control__label,
+.saue-admin label.components-input-control__label {
+	display: block !important;
+	margin-bottom: 0.375rem !important;
+	font-size: 0.8125rem !important;
+	font-weight: 600 !important;
+	line-height: 1.25 !important;
+	color: var(--saue-ui-foreground) !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+}
+
+.saue-admin .components-base-control__help,
+.saue-admin .components-input-control__help {
+	margin-top: 0.375rem !important;
+	font-size: 0.75rem !important;
+	line-height: 1.4 !important;
+	color: var(--saue-ui-muted) !important;
+}
+
+/* ── Text & number inputs ──
+   TextControl and TextareaControl draw their own border. InputControl-based
+   controls (SearchControl, SelectControl, NumberControl) are styled further
+   down: there the frame is the backdrop, and the inner input stays bare, so
+   the search icon and the text sit in one box. */
+.saue-admin .components-text-control__input,
+.saue-admin input.components-text-control__input {
+	box-sizing: border-box !important;
+	min-height: var(--saue-ui-control-height) !important;
+	height: var(--saue-ui-control-height) !important;
+	padding: 0 0.875rem !important;
+	border: 1px solid var(--saue-ui-border) !important;
+	border-radius: var(--saue-ui-radius-control) !important;
+	background: #fff !important;
+	color: var(--saue-ui-foreground) !important;
+	font-size: 0.875rem !important;
+	line-height: 1.25rem !important;
+	box-shadow: var(--saue-ui-shadow-control) !important;
+	outline: none !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.saue-admin .components-textarea-control__input {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	padding: 0.625rem 0.875rem !important;
+	border: 1px solid var(--saue-ui-border) !important;
+	border-radius: var(--saue-ui-radius-control) !important;
+	background: #fff !important;
+	color: var(--saue-ui-foreground) !important;
+	font-size: 0.875rem !important;
+	line-height: 1.5 !important;
+	box-shadow: var(--saue-ui-shadow-control) !important;
+	outline: none !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.saue-admin .components-text-control__input:hover,
+.saue-admin .components-textarea-control__input:hover {
+	border-color: var(--saue-ui-border-strong) !important;
+}
+
+.saue-admin .components-text-control__input:focus,
+.saue-admin .components-textarea-control__input:focus {
+	border-color: var(--saue-ui-focus) !important;
+	box-shadow: var(--saue-ui-focus-ring) !important;
+	outline: none !important;
+}
+
+.saue-admin .components-text-control__input:disabled,
+.saue-admin .components-textarea-control__input:disabled {
+	background: var(--saue-ui-surface) !important;
+	color: var(--saue-ui-muted) !important;
+	cursor: not-allowed !important;
+}
+
+/* ── InputControl family: SelectControl, SearchControl, NumberControl ──
+   InputBase stacks its label and box in a flex column with an 8 px gap, on
+   top of the label's own margin. TextControl has only the margin, so a
+   dropdown beside a text box sat 8 px lower. Drop the gap so both match. */
+.saue-admin .components-input-base {
+	gap: 0 !important;
+}
+
+.saue-admin .components-select-control {
+	width: 100%;
+}
+
+.saue-admin .components-input-control__container {
+	min-height: var(--saue-ui-control-height) !important;
+	border-radius: var(--saue-ui-radius-control) !important;
+	background: #fff !important;
+	box-shadow: var(--saue-ui-shadow-control);
+}
+
+.saue-admin .components-input-control__backdrop {
+	border-color: var(--saue-ui-border) !important;
+	border-radius: var(--saue-ui-radius-control) !important;
+	box-shadow: none !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.saue-admin .components-input-control__container:hover .components-input-control__backdrop {
+	border-color: var(--saue-ui-border-strong) !important;
+}
+
+.saue-admin .components-input-control__container:focus-within .components-input-control__backdrop {
+	border-color: var(--saue-ui-focus) !important;
+	box-shadow: var(--saue-ui-focus-ring) !important;
+	outline: none !important;
+}
+
+/* The inner input of a framed control: no border, ring or outline of its own. */
+.saue-admin .components-input-control__container .components-input-control__input {
+	box-sizing: border-box !important;
+	min-height: var(--saue-ui-control-height) !important;
+	height: var(--saue-ui-control-height) !important;
+	margin: 0 !important;
+	padding-left: 0.875rem !important;
+	padding-right: 0.875rem !important;
+	border: none !important;
+	border-radius: var(--saue-ui-radius-control) !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	outline: none !important;
+	color: var(--saue-ui-foreground) !important;
+	font-size: 0.875rem !important;
+	line-height: 1.25rem !important;
+}
+
+.saue-admin .components-input-control__container .components-input-control__input:disabled {
+	color: var(--saue-ui-muted) !important;
+	cursor: not-allowed !important;
+}
+
+/* Search: icon and text in one box. */
+.saue-admin .components-search-control .components-input-control__prefix {
+	padding-left: 0.75rem !important;
+	color: var(--saue-ui-muted) !important;
+}
+
+.saue-admin .components-search-control .components-input-control__prefix + .components-input-control__input,
+.saue-admin .components-search-control .components-input-control__input {
+	padding-left: 0.5rem !important;
+}
+
+.saue-admin .components-search-control .components-input-control__prefix svg {
+	fill: currentColor;
+}
+
+/* Inner select: transparent shell only — no custom arrow (WP suffix provides it). */
+.saue-admin .components-select-control .components-select-control__input,
+.saue-admin .components-select-control select.components-select-control__input {
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	width: 100% !important;
+	min-height: var(--saue-ui-control-height) !important;
+	height: var(--saue-ui-control-height) !important;
+	margin: 0 !important;
+	padding-top: 0 !important;
+	padding-bottom: 0 !important;
+	padding-left: 0.875rem !important;
+	padding-right: 2.25rem !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	background-image: none !important;
+	box-shadow: none !important;
+	color: var(--saue-ui-foreground) !important;
+	font-size: 0.875rem !important;
+	line-height: 1.25rem !important;
+	cursor: pointer !important;
+}
+
+.saue-admin .components-select-control .components-input-control__suffix {
+	display: flex !important;
+	align-items: center !important;
+	align-self: stretch !important;
+	padding-right: 0.75rem !important;
+	color: var(--saue-ui-muted) !important;
+	pointer-events: none !important;
+}
+
+.saue-admin .components-select-control .components-input-control__suffix svg {
+	width: 1rem !important;
+	height: 1rem !important;
+	fill: var(--saue-ui-muted) !important;
+}
+
+/* ── Buttons ── */
+.saue-admin .components-button {
+	min-height: 2.5rem !important;
+	padding: 0 1rem !important;
+	border-radius: var(--saue-ui-radius-control) !important;
+	font-size: 0.875rem !important;
+	font-weight: 600 !important;
+	line-height: 1.25 !important;
+	box-shadow: none !important;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.saue-admin .components-button.is-primary {
+	background: var(--saue-ui-primary-text) !important;
+	border-color: var(--saue-ui-primary-text) !important;
+	color: #fff !important;
+}
+
+.saue-admin .components-button.is-primary:hover:not(:disabled) {
+	background: var(--saue-ui-primary-strong) !important;
+	border-color: var(--saue-ui-primary-strong) !important;
+	color: #fff !important;
+}
+
+.saue-admin .components-button.is-primary:focus:not(:disabled) {
+	background: var(--saue-ui-primary-strong) !important;
+	border-color: var(--saue-ui-primary-strong) !important;
+	box-shadow: var(--saue-ui-focus-ring) !important;
+}
+
+.saue-admin .components-button.is-secondary {
+	background: #fff !important;
+	border: 1px solid var(--saue-ui-border) !important;
+	color: var(--saue-ui-foreground) !important;
+}
+
+.saue-admin .components-button.is-secondary:hover:not(:disabled) {
+	border-color: var(--saue-ui-primary) !important;
+	color: var(--saue-ui-primary-text) !important;
+	background: var(--saue-ui-primary-soft) !important;
+}
+
+.saue-admin .components-button.is-destructive.is-secondary,
+.saue-admin .components-button.is-tertiary.is-destructive {
+	color: var(--saue-ui-danger) !important;
+	border-color: #fecaca !important;
+	background: #fff !important;
+}
+
+.saue-admin .components-button.is-destructive.is-secondary:hover:not(:disabled),
+.saue-admin .components-button.is-tertiary.is-destructive:hover:not(:disabled) {
+	background: #fef2f2 !important;
+	border-color: var(--saue-ui-danger) !important;
+	color: var(--saue-ui-danger-text) !important;
+}
+
+.saue-admin .components-button.is-small {
+	min-height: 2rem !important;
+	padding: 0 0.75rem !important;
+	font-size: 0.8125rem !important;
+}
+
+/* Icon-only buttons (the ⋯ menus, dialog close): a square, not a pill. */
+.saue-admin .components-button.has-icon:not(.has-text) {
+	justify-content: center;
+	min-width: 2.25rem !important;
+	min-height: 2.25rem !important;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0 !important;
+	color: var(--saue-ui-muted);
+}
+
+.saue-admin .components-button.has-icon:not(.has-text):hover:not(:disabled) {
+	background: var(--saue-ui-surface) !important;
+	color: var(--saue-ui-foreground);
+}
+
+.saue-admin .components-button.has-icon:not(.has-text).is-pressed,
+.saue-admin .components-button.has-icon:not(.has-text)[aria-expanded='true'] {
+	background: var(--saue-ui-primary-soft) !important;
+	color: var(--saue-ui-primary-text) !important;
+}
+
+/* ── Notices ── */
+.saue-admin .components-notice {
+	margin: 0 0 1.25rem !important;
+	padding: 0.875rem 1rem !important;
+	border-radius: var(--saue-ui-radius-control) !important;
+	border: 1px solid transparent !important;
+	box-shadow: none !important;
+}
+
+.saue-admin .components-notice.is-success {
+	background: rgb(16 185 129 / 0.1) !important;
+	border-color: rgb(16 185 129 / 0.25) !important;
+	color: var(--saue-ui-foreground) !important;
+}
+
+.saue-admin .components-notice.is-error {
+	background: rgb(239 68 68 / 0.08) !important;
+	border-color: rgb(239 68 68 / 0.2) !important;
+}
+
+.saue-admin .components-notice.is-warning {
+	background: rgb(245 158 11 / 0.1) !important;
+	border-color: rgb(245 158 11 / 0.25) !important;
+}
+
+.saue-admin .components-notice.is-info {
+	background: var(--saue-ui-primary-soft) !important;
+	border-color: rgb(0 163 163 / 0.2) !important;
+}
+
+/* ── Option pricing table ── */
+.saue-admin .saue-options-table {
+	margin-top: 0.75rem;
+	border: 1px solid var(--saue-ui-border);
+	border-radius: 0.75rem;
+	overflow: hidden;
+	background: #fff;
+}
+
+.saue-admin .saue-options-table__head {
+	display: none;
+}
+
+@media (min-width: 1024px) {
+	.saue-admin .saue-options-table__head {
+		display: grid;
+		grid-template-columns: 1fr 1fr 120px 88px;
+		gap: 0.75rem;
+		padding: var(--saue-ui-radius-control) 1rem;
+		background: var(--saue-ui-surface);
+		border-bottom: 1px solid var(--saue-ui-border);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--saue-ui-muted);
+	}
+}
+
+.saue-admin .saue-options-table__row {
+	display: grid;
+	gap: 0.75rem;
+	padding: 1rem;
+	border-bottom: 1px solid var(--saue-ui-border);
+	background: #fafbfc;
+}
+
+.saue-admin .saue-options-table__row:last-child {
+	border-bottom: none;
+}
+
+@media (min-width: 1024px) {
+	.saue-admin .saue-options-table__row {
+		grid-template-columns: 1fr 1fr 120px 88px;
+		align-items: end;
+		background: #fff;
+	}
+}
+
+/* Rows align on the bottom edge of the inputs (a help line under one input
+   must not push the others down). The small Remove button is 2 rem against a
+   2.75 rem input, so lift it by half the difference to centre it. */
+.saue-admin .saue-options-table__actions {
+	display: flex;
+	align-items: flex-end;
+	padding-bottom: 0.375rem;
+}
+
+@media (min-width: 1024px) {
+	.saue-admin .saue-options-table--with-images .saue-options-table__head,
+	.saue-admin .saue-options-table--with-images .saue-options-table__row {
+		grid-template-columns: 1fr 1fr 200px 120px 88px;
+	}
+}
+
+.saue-admin .saue-option-swatch-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.saue-admin .saue-option-swatch-editor__modes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+}
+
+.saue-admin .saue-option-image-picker__preview img {
+	display: block;
+	width: 4rem;
+	height: 4rem;
+	-o-object-fit: cover;
+	   object-fit: cover;
+	border-radius: 0.5rem;
+	border: 1px solid var(--saue-ui-border);
+}
+
+.saue-admin .saue-option-image-picker__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.375rem;
+	margin-top: 0.5rem;
+}
+
+.saue-admin .saue-option-color-picker {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.saue-admin .saue-option-color-picker__native {
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 1px solid var(--saue-ui-border);
+	border-radius: 0.5rem;
+	background: #fff;
+	cursor: pointer;
+}
+
+.saue-admin .saue-option-color-picker .components-base-control {
+	flex: 1;
+	min-width: 6rem;
+	margin-bottom: 0 !important;
+}
+
+.saue-admin .saue-option-color-picker__hint {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: 0.75rem;
+	line-height: 1.3;
+	color: var(--saue-ui-warning-text);
+}
+
+/* ── Spinner ── */
+.saue-admin .components-spinner {
+	margin: 2rem auto !important;
+}
+
+/* ── Conditional logic builder ── */
+.saue-admin .saue-condition-builder {
+	margin-top: 0.75rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--saue-ui-border);
+}
+
+.saue-admin .saue-condition-builder__panel {
+	margin-top: 0.75rem;
+	padding: 1rem;
+	background: var(--saue-ui-surface);
+	border: 1px solid var(--saue-ui-border);
+	border-radius: 6px;
+}
+
+.saue-admin .saue-condition-rules {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	margin: 0.75rem 0;
+}
+
+.saue-admin .saue-condition-rules__row {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.75rem;
+	padding: 0.75rem;
+	background: #fff;
+	border: 1px solid var(--saue-ui-border);
+	border-radius: 6px;
+}
+
+@media (min-width: 768px) {
+	.saue-admin .saue-condition-rules__row {
+		grid-template-columns: 1fr 1fr 1fr auto;
+		align-items: end;
+	}
+}
+
+.saue-admin .saue-condition-rules__actions {
+	display: flex;
+	align-items: flex-end;
+	padding-bottom: 0.375rem;
+}
+
+/* The divider above the condition and validation builders separates them from
+   the fields above; when a builder opens its tab, there is nothing above it. */
+.saue-admin .saue-field-tabs__panel > .saue-condition-builder:first-child,
+.saue-admin .saue-field-tabs__panel > .saue-validation-rules:first-child {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+
+/* ── Import modal ── */
+.saue-admin .saue-import-modal__actions {
+	margin: 0.75rem 0;
+}
+
+.saue-admin .saue-import-modal__footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+
+.saue-admin .components-modal__content .components-textarea-control__input {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 12px;
+}
+
+/* ── Dialogs ──
+   WordPress renders every Modal at the end of <body>. Our dialogs pass
+   `overlayClassName="saue-admin saue-modal-overlay"` (ConfirmDialog.jsx), so
+   the tokens and the rules above reach them. */
+.saue-modal-overlay.components-modal__screen-overlay {
+	background: rgb(15 23 42 / 0.45);
+	backdrop-filter: blur(2px);
+}
+
+.saue-modal-overlay .components-modal__frame {
+	border-radius: 16px;
+	box-shadow: 0 24px 48px -12px rgb(15 23 42 / 0.3), 0 0 0 1px rgb(15 23 42 / 0.06);
+	font-family: inherit;
+}
+
+.saue-modal-overlay .components-modal__header {
+	padding-left: 1.5rem;
+	padding-right: 1rem;
+	border-bottom: 1px solid var(--saue-ui-border);
+}
+
+.saue-modal-overlay .components-modal__header .components-modal__header-heading {
+	font-size: 1.0625rem;
+	font-weight: 600;
+	color: var(--saue-ui-foreground);
+}
+
+.saue-modal-overlay .components-modal__content {
+	padding-left: 1.5rem;
+	padding-right: 1.5rem;
+}
+
+/* Confirm dialog: icon + message, then a right-aligned button row. */
+.saue-confirm-modal.components-modal__frame {
+	width: min(440px, calc(100vw - 32px));
+	max-width: 440px;
+}
+
+.saue-confirm-modal .components-modal__header {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.saue-confirm-modal .components-modal__content {
+	padding-bottom: 1.25rem;
+}
+
+.saue-confirm {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	margin-top: 4px;
+}
+
+.saue-confirm__icon {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 9999px;
+	background: var(--saue-ui-primary-soft);
+	color: var(--saue-ui-primary-text);
+}
+
+.saue-confirm__icon .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+}
+
+.saue-confirm-modal--danger .saue-confirm__icon {
+	background: #fee2e2;
+	color: var(--saue-ui-danger-text);
+}
+
+.saue-confirm__message {
+	margin: 0;
+	padding-top: 2px;
+	font-size: 0.875rem;
+	line-height: 1.6;
+	color: #475569;
+}
+
+.saue-confirm__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	margin: 24px -1.5rem -1.25rem;
+	padding: 14px 1.5rem;
+	border-top: 1px solid var(--saue-ui-border);
+	border-radius: 0 0 16px 16px;
+	background: var(--saue-ui-surface);
+}
+
+/* Destructive primary button: dark red, so white text clears 4.5:1
+   (#B91C1C measures 6.47:1; the lighter #EF4444 only 3.76:1). */
+.saue-admin .components-button.is-primary.is-destructive {
+	background: var(--saue-ui-danger-text) !important;
+	border-color: var(--saue-ui-danger-text) !important;
+	color: #fff !important;
+}
+
+.saue-admin .components-button.is-primary.is-destructive:hover:not(:disabled),
+.saue-admin .components-button.is-primary.is-destructive:focus:not(:disabled) {
+	background: #991b1b !important;
+	border-color: #991b1b !important;
+	color: #fff !important;
+}
+
+/* ── Toast / snackbar notifications ── */
+.saue-admin .saue-toast-region {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-width: min(380px, calc(100vw - 48px));
+	pointer-events: none;
+}
+
+.saue-admin .saue-toast {
+	pointer-events: auto;
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: #fff;
+	border: 1px solid var(--saue-ui-border);
+	box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.28);
+	animation: saue-toast-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes saue-toast-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.saue-admin .saue-toast {
+		animation: none;
+	}
+}
+
+.saue-admin .saue-toast__icon {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	margin-top: 1px;
+	border-radius: 9999px;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1;
+	color: #fff;
+}
+
+.saue-admin .saue-toast--success .saue-toast__icon {
+	background: #10b981;
+}
+
+.saue-admin .saue-toast--error .saue-toast__icon {
+	background: var(--saue-ui-danger);
+}
+
+.saue-admin .saue-toast--warning .saue-toast__icon {
+	background: #f59e0b;
+}
+
+.saue-admin .saue-toast--info .saue-toast__icon {
+	background: var(--saue-ui-primary);
+}
+
+.saue-admin .saue-toast--success {
+	border-color: rgba(16, 185, 129, 0.3);
+}
+
+.saue-admin .saue-toast--error {
+	border-color: rgba(239, 68, 68, 0.3);
+}
+
+.saue-admin .saue-toast--warning {
+	border-color: rgba(245, 158, 11, 0.3);
+}
+
+.saue-admin .saue-toast__message {
+	flex: 1;
+	min-width: 0;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--saue-ui-foreground);
+}
+
+.saue-admin .saue-toast__close {
+	flex-shrink: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	padding: 0 2px;
+	color: #94a3b8;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.saue-admin .saue-toast__close:hover {
+	color: var(--saue-ui-foreground);
+}
+
+/* ── Validation rules builder ── */
+.saue-admin .saue-validation-rules {
+	margin-top: 0.75rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--saue-ui-border);
+}
+
+.saue-admin .saue-validation-rules__title {
+	margin: 0;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--saue-ui-foreground);
+}
+
+.saue-admin .saue-validation-rules__help {
+	margin: 0.25rem 0 0.75rem;
+	font-size: 0.8125rem;
+	line-height: 1.45;
+	color: var(--saue-ui-muted);
+}
+
+/* ── Appearance settings ── */
+.saue-admin .saue-appearance-layout {
+	display: grid;
+	gap: 1.5rem;
+}
+
+@media (min-width: 1100px) {
+	.saue-admin .saue-appearance-layout {
+		grid-template-columns: minmax(0, 1fr) 21rem;
+		align-items: start;
+	}
+
+	/* This page already splits settings from preview, so its sections must not
+	   split again — the control column would be squeezed to nothing. */
+	.saue-admin .saue-appearance-layout .saue-form-section {
+		display: block;
+	}
+
+	.saue-admin .saue-appearance-layout .saue-form-section__intro {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		border-bottom: 1px solid var(--saue-ui-border);
+		border-inline-end: 0;
+		padding: 1rem 1.25rem;
+	}
+
+	.saue-admin .saue-appearance-layout .saue-form-section__fields {
+		max-width: none;
+		padding: 1.25rem;
+	}
+}
+
+.saue-admin .saue-appearance-layout__preview {
+	position: sticky;
+	top: 2rem;
+}
+
+.saue-admin .saue-appearance-preview {
+	padding: 1rem;
+	border: 1px solid var(--saue-ui-border);
+	border-radius: 0.75rem;
+	background: #fff;
+}
+
+.saue-admin .saue-appearance-preview .saue-addon-wrapper {
+	max-width: 100%;
+}
+
+
+/* ── Focus visibility ──
+   Every focusable element gets a visible ring in the user's admin colour, not
+   just the controls WordPress styles itself. Keyboard only, so a mouse click
+   does not leave a ring behind.
+   Text boxes, dropdowns and text areas are left out on purpose: browsers
+   treat every click into them as :focus-visible, and they already show focus
+   with a coloured border and a soft ring. An outline on top drew a second
+   box around the field (reported 2026-11-04). */
+.saue-admin a:focus-visible,
+.saue-admin button:focus-visible,
+.saue-admin [role='tab']:focus-visible,
+.saue-admin input:is([type='checkbox'], [type='radio'], [type='color'], [type='file']):focus-visible,
+.saue-admin [tabindex]:not(input):not(select):not(textarea):focus-visible {
+	outline: 2px solid var(--saue-ui-focus) !important;
+	outline-offset: 2px !important;
+	border-radius: 4px;
+}
+
+.saue-admin input:not([type='checkbox']):not([type='radio']):not([type='color']):not([type='file']):focus,
+.saue-admin select:focus,
+.saue-admin textarea:focus {
+	outline: none !important;
+}
+
+/* wp-admin's common.css gives every focused link a 2 px box-shadow ring and a
+   dark-blue colour, on mouse focus too. With the outline above that was two
+   rings, and in the scrolling tab bar both were clipped to two vertical lines
+   either side of the tab (reported 2026-11-04). The outline above is the one
+   focus indicator for links. */
+.saue-admin a:focus {
+	box-shadow: none;
+}
+
+/* ...and keep each link's own colour (common.css turns it dark blue). */
+.saue-admin .saue-tab:focus,
+.saue-admin .saue-brandbar__link:focus {
+	color: var(--saue-ui-muted);
+}
+
+.saue-admin .saue-tab.is-current:focus {
+	color: var(--saue-ui-primary-text);
+}
+
+.saue-admin .saue-brandbar__link--alert:focus {
+	color: var(--saue-ui-warning-text);
+}
+
+.saue-admin a:focus:not(:focus-visible) {
+	outline: none;
+}
+
+/* Tab bars scroll sideways on narrow screens, which clips anything drawn
+   outside a tab. Draw their focus ring inside the tab instead. */
+.saue-admin .saue-tab:focus-visible,
+.saue-admin .saue-field-tabs__tab:focus-visible {
+	outline-offset: -2px !important;
+	border-radius: 6px 6px 0 0;
+}
+
+.saue-admin .components-form-toggle__input:focus-visible + .components-form-toggle__track {
+	outline: 2px solid var(--saue-ui-focus) !important;
+	outline-offset: 2px !important;
+}
+
+/* ── Toggles ──
+   WordPress draws "off" as a dark knob in an outlined track, which reads
+   heavier than "on" in this UI. Off is now a light track with a white knob;
+   on keeps the admin colour scheme. */
+.saue-admin .components-form-toggle:not(.is-checked) .components-form-toggle__track {
+	background: var(--saue-ui-border-strong) !important;
+	border-color: var(--saue-ui-border-strong) !important;
+}
+
+.saue-admin .components-form-toggle:not(.is-checked) .components-form-toggle__thumb {
+	background: #fff !important;
+	border-color: transparent !important;
+	box-shadow: 0 1px 2px rgb(15 23 42 / 0.25) !important;
+}
+
+.saue-admin .components-form-toggle:not(.is-checked):hover .components-form-toggle__track {
+	background: #94a3b8 !important;
+	border-color: #94a3b8 !important;
+}
+
