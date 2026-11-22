@@ -83,7 +83,17 @@ class CheckoutHooks {
             $order = function_exists('wc_get_order') ? wc_get_order(absint($order)) : false;
         }
 
-        if (! $order instanceof \WC_Order || $order->has_status('checkout-draft')) {
+        if (! $order instanceof \WC_Order) {
+            return;
+        }
+
+        // A draft is skipped, because block checkout builds one when the
+        // checkout page loads. The Store API action fires only when the
+        // shopper places the order, but WooCommerce before 9.9 still hands it
+        // over with status checkout-draft (newer versions set pending first),
+        // and a declined payment then leaves status failed, which no later
+        // hook claims.
+        if ($order->has_status('checkout-draft') && ! $this->placingStoreApiOrder()) {
             return;
         }
 
@@ -105,6 +115,15 @@ class CheckoutHooks {
                 }
             }
         }
+    }
+
+    /**
+     * True while the Store API action woocommerce_store_api_checkout_order_processed
+     * runs: the shopper is placing the order, so a checkout-draft status is
+     * not a page-load draft.
+     */
+    private function placingStoreApiOrder(): bool {
+        return function_exists('doing_action') && doing_action('woocommerce_store_api_checkout_order_processed');
     }
 
     /**

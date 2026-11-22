@@ -1,10 +1,10 @@
 === Dhyan Product Options for WooCommerce ===
 Contributors: dhyansoftware
 Tags: woocommerce, product add-ons, product options, custom fields, file upload
-Requires at least: 6.9
+Requires at least: 6.6
 Tested up to: 7.1
-Requires PHP: 8.1
-Stable tag: 1.0.0
+Requires PHP: 8.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,7 +90,7 @@ The plugin suggests text for your privacy policy (Settings > Privacy). WordPress
 
 == Installation ==
 
-1. Make sure WooCommerce 10.9 or later is installed and active.
+1. Make sure WooCommerce 9.5 or later is installed and active.
 2. In WordPress, go to Plugins > Add New Plugin, search for "Dhyan Product Options" and click Install Now, then Activate.
 3. Open Dhyan Product Options in the admin menu and click to create your first option group.
 4. Add fields, set their prices, choose where the group applies (a product, a category or the whole store) and save.
@@ -112,11 +112,11 @@ Yes. Click Live Preview at the top of this page to open a demo store in your bro
 
 = Does it need WooCommerce? =
 
-Yes. Dhyan Product Options extends WooCommerce products and does nothing without WooCommerce 10.9 or later.
+Yes. Dhyan Product Options extends WooCommerce products and does nothing without WooCommerce 9.5 or later.
 
 = What are the minimum requirements? =
 
-WordPress 6.9, PHP 8.1 and WooCommerce 10.9 or later. If your store runs older versions, update first or use a different product options plugin.
+WordPress 6.6, PHP 8.0 and WooCommerce 9.5 or later. If your store runs older versions, update first or use a different product options plugin.
 
 = Can I charge extra for an option? =
 
@@ -176,10 +176,17 @@ Please do not post security issues in the public support forum. Email security r
 
 == Changelog ==
 
+= 1.0.1 =
+* Lower minimum versions: WordPress 6.6, PHP 8.0, WooCommerce 9.5.
+* Block checkout on WooCommerce 9.5 to 9.8: a file uploaded with an order is linked to that order when it is placed, as on newer WooCommerce, also after a declined payment.
+
 = 1.0.0 =
 * First release on WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Lowers the minimum versions to WordPress 6.6, PHP 8.0 and WooCommerce 9.5.
 
 = 1.0.0 =
 First release on WordPress.org.
