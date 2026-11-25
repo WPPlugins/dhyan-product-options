@@ -341,8 +341,7 @@ const ColorField = ( { label, value, onChange } ) => {
 							enableAlpha={ false }
 						/>
 						<TextControl
-							/* translators: %s: colour setting name. */
-							label={ sprintf( __( '%s hex value', 'dhyan-product-options' ), label ) }
+							label={ sprintf( /* translators: %s: colour setting name. */ __( '%s hex value', 'dhyan-product-options' ), label ) }
 							value={ value }
 							onChange={ onChange }
 							__nextHasNoMarginBottom

@@ -318,6 +318,12 @@ class GroupExchange {
     }
 
     /**
+     * The file's assignments as sent, for AssignmentRules::forImport() to
+     * check against this store (P3 rule I1). An older file with only
+     * `scope` + `target_id` names one product or category. A file without
+     * any assignment is no longer read as "All products": a `scope` of
+     * `global` without a `global` row is not an explicit choice.
+     *
      * @param array<string, mixed> $group
      * @return array<int, array<string, mixed>>
      */
@@ -330,14 +336,8 @@ class GroupExchange {
                 continue;
             }
 
-            $target_type = sanitize_key((string) ($assignment['target_type'] ?? 'global'));
-
-            if (! in_array($target_type, ['product', 'category', 'global'], true)) {
-                continue;
-            }
-
             $normalized[] = [
-                'target_type' => $target_type,
+                'target_type' => sanitize_key((string) ($assignment['target_type'] ?? '')),
                 'target_id'   => isset($assignment['target_id']) ? absint($assignment['target_id']) : null,
             ];
         }
@@ -346,16 +346,16 @@ class GroupExchange {
             return $normalized;
         }
 
-        $scope = sanitize_key((string) ($group['scope'] ?? 'global'));
+        $scope = sanitize_key((string) ($group['scope'] ?? ''));
 
-        if (! in_array($scope, ['product', 'category', 'global'], true)) {
-            $scope = 'global';
+        if (in_array($scope, ['product', 'category'], true) && ! empty($group['target_id'])) {
+            return [[
+                'target_type' => $scope,
+                'target_id'   => absint($group['target_id']),
+            ]];
         }
 
-        return [[
-            'target_type' => $scope,
-            'target_id'   => isset($group['target_id']) ? absint($group['target_id']) : null,
-        ]];
+        return [];
     }
 
     /**

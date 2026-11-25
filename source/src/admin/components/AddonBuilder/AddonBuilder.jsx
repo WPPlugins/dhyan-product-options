@@ -4,6 +4,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import {
 	Button,
 	DropdownMenu,
+	ExternalLink,
 	FormToggle,
 	MenuGroup,
 	MenuItem,
@@ -13,27 +14,42 @@ import {
 import GroupEditor from './GroupEditor';
 import ImportExportModal from './ImportExportModal';
 import TemplatePickerModal from './TemplatePickerModal';
+import StarterGroups from './StarterGroups';
 import AdminShell from '../ui/AdminShell';
 import PageHeader from '../ui/PageHeader';
-import EmptyState from '../ui/EmptyState';
 import LoadingState from '../ui/LoadingState';
 import ErrorState from '../ui/ErrorState';
 import StatusBadge from '../ui/StatusBadge';
 import Toast from '../ui/Toast';
 import ConfirmDialog from '../ui/ConfirmDialog';
 import { downloadJson, slugifyFilename } from '../../utils/downloadJson';
+import { hasConditionKeys, resolveConditionKeys, withoutConditionKeys } from '../../utils/starterGroups';
+import { demoUrl } from '../../utils/proInfo';
 import {
 	DEFAULT_GROUP_PRIORITY,
 	groupPriority,
 	reorderGroups,
 	sortGroupsByDisplayOrder,
 } from '../../utils/groupOrder';
-
-const SCOPE_LABELS = {
-	global: __( 'All products', 'dhyan-product-options' ),
-	product: __( 'Specific product', 'dhyan-product-options' ),
-	category: __( 'Product category', 'dhyan-product-options' ),
-};
+import {
+	assignmentBadge,
+	editableGroup,
+	idsToName,
+	inlineErrorFor,
+	isConfirmedStoreWide,
+	keepAssignmentsPayload,
+	liveMessage,
+	missingTarget,
+	missingTargetText,
+	needsAssignmentToggleText,
+	newGroupAssignment,
+	saveNeedsStoreWideConfirmation,
+	savePayload,
+	shownOnLabel,
+	storeWideConfirmTexts,
+	STATUS_NEEDS_ASSIGNMENT,
+	toggleCheck,
+} from '../../utils/groupAssignment';
 
 const STATUS_FILTERS = [
 	{ label: __( 'All statuses', 'dhyan-product-options' ), value: 'all' },
@@ -55,13 +71,14 @@ const matchesSearch = ( group, term ) => {
 		.some( ( value ) => String( value ).toLowerCase().includes( needle ) );
 };
 
-const emptyGroup = () => ( {
+// Onboarding W4: a new group starts on "Specific product" with nothing
+// chosen (was all products), and its one field is unpriced.
+export const emptyGroup = () => ( {
 	name: '',
 	description: '',
-	scope: 'global',
+	...newGroupAssignment(),
 	status: 'active',
 	priority: DEFAULT_GROUP_PRIORITY,
-	assignments: [ { target_type: 'global', target_id: null } ],
 	fields: [
 		{
 			label: __( 'Gift Wrapping', 'dhyan-product-options' ),
@@ -69,7 +86,7 @@ const emptyGroup = () => ( {
 			type: 'checkbox',
 			required: false,
 			options: [],
-			pricing: [ { option_value: null, pricing_type: 'fixed', price: 4.99 } ],
+			pricing: [ { option_value: null, pricing_type: 'fixed', price: 0 } ],
 		},
 	],
 } );
@@ -91,6 +108,49 @@ const AddonBuilder = () => {
 	const [ dragIndex, setDragIndex ] = useState( null );
 	const [ dropIndex, setDropIndex ] = useState( null );
 	const [ reordering, setReordering ] = useState( false );
+	// The group as last loaded or saved (null for a new one): the "All
+	// products" confirmation compares against it (P3 §5.2).
+	const [ editingOriginal, setEditingOriginal ] = useState( null );
+	const [ assignmentError, setAssignmentError ] = useState( null );
+	const [ starterName, setStarterName ] = useState( null );
+	const [ pendingStoreWide, setPendingStoreWide ] = useState( null );
+	// Product and category names for the list and the post-save message:
+	// { product: { [id]: { label, url } }, category: { [id]: { label } } }.
+	const [ names, setNames ] = useState( { product: {}, category: {} } );
+
+	const rememberNames = ( type, items ) => {
+		if ( ! Array.isArray( items ) || items.length === 0 ) {
+			return;
+		}
+
+		setNames( ( current ) => {
+			const next = { ...( current[ type ] || {} ) };
+			items.forEach( ( item ) => {
+				next[ item.id ] = { label: item.label, url: item.url || null };
+			} );
+			return { ...current, [ type ]: next };
+		} );
+	};
+
+	const openEditor = ( group, starter = null ) => {
+		setEditing( group.id ? editableGroup( group ) : group );
+		setEditingOriginal( group.id ? group : null );
+		setAssignmentError( null );
+		setStarterName( starter );
+	};
+
+	// A starter card (or "Start blank" with null) opens an unsaved group.
+	const startFrom = ( starter ) => {
+		setNotice( null );
+		openEditor( starter ? starter.group() : emptyGroup(), starter ? starter.title : null );
+	};
+
+	const closeEditor = () => {
+		setEditing( null );
+		setEditingOriginal( null );
+		setAssignmentError( null );
+		setStarterName( null );
+	};
 
 	// Hooks stay above the `editing` branch below: an early return must not
 	// change how many hooks this component runs.
@@ -121,9 +181,29 @@ const AddonBuilder = () => {
 		loadGroups();
 	}, [] );
 
-	const saveGroup = async () => {
+	// Names for the "Shown on" column ("Product: Classic Hoodie"), asked for
+	// by ID so a product outside the first results still has its name.
+	useEffect( () => {
+		const wanted = idsToName( groups );
+
+		[ [ 'product', wanted.products, '/saue/v1/lookup/products', 'products' ], [ 'category', wanted.categories, '/saue/v1/lookup/categories', 'categories' ] ]
+			.forEach( ( [ type, ids, path, key ] ) => {
+				const missing = ids.filter( ( id ) => ! names[ type ]?.[ id ] ).slice( 0, 100 );
+
+				if ( missing.length === 0 ) {
+					return;
+				}
+
+				apiFetch( { path: `${ path }?include=${ missing.join( ',' ) }` } )
+					.then( ( response ) => rememberNames( type, response[ key ] ) )
+					.catch( () => {} );
+			} );
+	}, [ groups ] );
+
+	const saveGroup = async ( confirmed = false ) => {
 		setSaving( true );
 		setNotice( null );
+		setAssignmentError( null );
 
 		const hexPattern = /^#[0-9a-fA-F]{6}$/;
 		const invalidColorOption = ( editing.fields || [] )
@@ -145,36 +225,84 @@ const AddonBuilder = () => {
 			return;
 		}
 
+		// Onboarding W4: a product or category scope needs its target first.
+		if ( missingTarget( editing ) ) {
+			setAssignmentError( missingTargetText( editing.scope ) );
+			setSaving( false );
+			return;
+		}
+
+		// P3 §5.2: going live on every product is confirmed on purpose.
+		if ( ! confirmed && saveNeedsStoreWideConfirmation( editing, editingOriginal ) ) {
+			setPendingStoreWide( { kind: 'save', group: editing } );
+			setSaving( false );
+			return;
+		}
+
 		try {
 			const isNew = ! editing.id;
+			// A starter's condition names its subject field by key (it has
+			// no ID yet): create the group, then set the condition on the
+			// saved field IDs.
+			const twoStep = isNew && hasConditionKeys( editing );
 			const response = await apiFetch( {
 				path: isNew ? '/saue/v1/addons' : `/saue/v1/addons/${ editing.id }`,
 				method: isNew ? 'POST' : 'PUT',
-				data: {
-					...editing,
-					assignments: [ {
-						target_type: editing.scope || 'global',
-						target_id: editing.scope === 'global'
-							? null
-							: ( editing.target_id || editing.assignments?.[ 0 ]?.target_id || null ),
-					} ],
-				},
+				data: savePayload( twoStep ? withoutConditionKeys( editing ) : editing ),
 			} );
 
-			setNotice( {
-				type: 'success',
-				message: isNew ? __( 'Add-on group created.', 'dhyan-product-options' ) : __( 'Add-on group updated.', 'dhyan-product-options' ),
-			} );
-			setEditing( response.group );
+			let group = response.group;
+
+			if ( twoStep ) {
+				const resolved = resolveConditionKeys( editing, group );
+
+				if ( resolved ) {
+					const second = await apiFetch( {
+						path: `/saue/v1/addons/${ group.id }`,
+						method: 'PUT',
+						data: savePayload( { ...editableGroup( resolved ), scope: editing.scope } ),
+					} );
+					group = second.group;
+				}
+			}
+			const live = liveMessage( group, names );
+
+			setNotice( live
+				? {
+					type: 'success',
+					message: live.message,
+					actions: [
+						live.productUrl && { label: __( 'View product page', 'dhyan-product-options' ), href: live.productUrl },
+						{
+							label: __( 'Back to all groups', 'dhyan-product-options' ),
+							onClick: () => {
+								closeEditor();
+								setNotice( null );
+							},
+						},
+					].filter( Boolean ),
+				}
+				: {
+					type: 'success',
+					message: isNew ? __( 'Add-on group created.', 'dhyan-product-options' ) : __( 'Add-on group updated.', 'dhyan-product-options' ),
+				} );
+			setEditing( editableGroup( group ) );
+			setEditingOriginal( group );
+			setStarterName( null );
 			setGroups( ( current ) => {
-				const group = response.group;
 				const exists = current.some( ( item ) => item.id === group.id );
 				return exists
 					? current.map( ( item ) => ( item.id === group.id ? group : item ) )
 					: [ ...current, group ];
 			} );
 		} catch ( error ) {
-			setNotice( { type: 'error', message: error?.message || __( 'Save failed.', 'dhyan-product-options' ) } );
+			const inline = inlineErrorFor( error, editing.scope );
+
+			if ( inline ) {
+				setAssignmentError( inline );
+			} else {
+				setNotice( { type: 'error', message: error?.message || __( 'Save failed.', 'dhyan-product-options' ) } );
+			}
 		} finally {
 			setSaving( false );
 		}
@@ -207,7 +335,25 @@ const AddonBuilder = () => {
 	 * Flip a group between live on the storefront and not. A draft group turned
 	 * on becomes active; the badge beside the name keeps showing the real status.
 	 */
-	const toggleGroupStatus = async ( group, live ) => {
+	const requestToggle = ( group, live ) => {
+		const check = toggleCheck( group, live );
+
+		if ( check === STATUS_NEEDS_ASSIGNMENT ) {
+			setNotice( { type: 'error', message: needsAssignmentToggleText( group.name ) } );
+			return;
+		}
+
+		if ( check === 'confirm' ) {
+			setPendingStoreWide( { kind: 'toggle', group } );
+			return;
+		}
+
+		toggleGroupStatus( group, live );
+	};
+
+	// P3 rule U1: no assignments in the body, so the server keeps every
+	// stored row (before, this cut a group down to its first assignment).
+	const toggleGroupStatus = async ( group, live, confirmStoreWide = false ) => {
 		const status = live ? 'active' : 'inactive';
 		setTogglingId( group.id );
 		setNotice( null );
@@ -216,16 +362,7 @@ const AddonBuilder = () => {
 			const response = await apiFetch( {
 				path: `/saue/v1/addons/${ group.id }`,
 				method: 'PUT',
-				data: {
-					...group,
-					status,
-					assignments: [ {
-						target_type: group.scope || 'global',
-						target_id: group.scope === 'global'
-							? null
-							: ( group.target_id || group.assignments?.[ 0 ]?.target_id || null ),
-					} ],
-				},
+				data: keepAssignmentsPayload( group, { status }, confirmStoreWide && ! isConfirmedStoreWide( group ) ),
 			} );
 
 			setGroups( ( current ) => current.map(
@@ -246,7 +383,12 @@ const AddonBuilder = () => {
 					),
 			} );
 		} catch ( error ) {
-			setNotice( { type: 'error', message: error?.message || __( 'Could not change the status.', 'dhyan-product-options' ) } );
+			setNotice( {
+				type: 'error',
+				message: error?.code === 'saue_group_needs_assignment'
+					? needsAssignmentToggleText( group.name )
+					: ( error?.message || __( 'Could not change the status.', 'dhyan-product-options' ) ),
+			} );
 		} finally {
 			setTogglingId( null );
 		}
@@ -277,15 +419,7 @@ const AddonBuilder = () => {
 				await apiFetch( {
 					path: `/saue/v1/addons/${ group.id }`,
 					method: 'PUT',
-					data: {
-						...group,
-						assignments: [ {
-							target_type: group.scope || 'global',
-							target_id: group.scope === 'global'
-								? null
-								: ( group.target_id || group.assignments?.[ 0 ]?.target_id || null ),
-						} ],
-					},
+					data: keepAssignmentsPayload( group ),
 				} );
 			}
 
@@ -340,10 +474,20 @@ const AddonBuilder = () => {
 		}
 	};
 
-	const handleImported = ( group ) => {
+	// P3 §5.4: an import is a draft; say so, and say when targets that do
+	// not exist on this store were left out.
+	const handleImported = ( group, warnings = [] ) => {
 		setGroups( ( current ) => [ ...current, group ] );
-		setNotice( { type: 'success', message: __( 'Add-on group imported as draft.', 'dhyan-product-options' ) } );
-		setEditing( group );
+		setNotice( {
+			type: warnings.length > 0 ? 'warning' : 'success',
+			message: [
+				__( 'Imported as a draft. Check where it appears before making it live.', 'dhyan-product-options' ),
+				warnings.length > 0
+					? __( 'Some products or categories in the file do not exist on this store, so they were left out.', 'dhyan-product-options' )
+					: null,
+			].filter( Boolean ).join( ' ' ),
+		} );
+		openEditor( group );
 	};
 
 	const saveAsTemplate = async () => {
@@ -378,31 +522,60 @@ const AddonBuilder = () => {
 				data: {
 					/* translators: %s: template name. */
 					name: sprintf( __( '%s (new)', 'dhyan-product-options' ), template.name ),
-					scope: 'global',
 				},
 			} );
 			setTemplateOpen( false );
 			setGroups( ( current ) => [ ...current, response.group ] );
-			setEditing( response.group );
+			openEditor( response.group );
 			setNotice( { type: 'success', message: __( 'Draft group created from template.', 'dhyan-product-options' ) } );
 		} catch ( error ) {
 			setNotice( { type: 'error', message: error?.message || __( 'Could not create from template.', 'dhyan-product-options' ) } );
 		}
 	};
 
+	const storeWideTexts = storeWideConfirmTexts( pendingStoreWide?.group?.name || '' );
+	const storeWideDialog = (
+		<ConfirmDialog
+			isOpen={ !! pendingStoreWide }
+			title={ storeWideTexts.title }
+			message={ storeWideTexts.message }
+			confirmLabel={ storeWideTexts.confirmLabel }
+			cancelLabel={ storeWideTexts.cancelLabel }
+			onConfirm={ () => {
+				const pending = pendingStoreWide;
+				setPendingStoreWide( null );
+
+				if ( pending?.kind === 'save' ) {
+					saveGroup( true );
+				} else if ( pending?.kind === 'toggle' ) {
+					toggleGroupStatus( pending.group, true, true );
+				}
+			} }
+			onCancel={ () => setPendingStoreWide( null ) }
+		/>
+	);
+
 	if ( editing ) {
 		return (
-			<GroupEditor
-				group={ editing }
-				onChange={ setEditing }
-				onSave={ saveGroup }
-				onCancel={ () => setEditing( null ) }
-				onExport={ () => exportGroup( editing ) }
-				onSaveTemplate={ saveAsTemplate }
-				saving={ saving }
-				notice={ notice }
-				onDismissNotice={ () => setNotice( null ) }
-			/>
+			<>
+				<GroupEditor
+					group={ editing }
+					onChange={ setEditing }
+					onSave={ () => saveGroup() }
+					onCancel={ closeEditor }
+					onExport={ () => exportGroup( editing ) }
+					onSaveTemplate={ saveAsTemplate }
+					saving={ saving }
+					notice={ notice }
+					onDismissNotice={ () => setNotice( null ) }
+					assignmentError={ assignmentError }
+					onAssignmentChange={ () => setAssignmentError( null ) }
+					starterName={ starterName }
+					onDismissStarter={ () => setStarterName( null ) }
+					onNames={ rememberNames }
+				/>
+				{ storeWideDialog }
+			</>
 		);
 	}
 
@@ -429,7 +602,7 @@ const AddonBuilder = () => {
 						<Button variant="secondary" onClick={ () => setTemplateOpen( true ) }>
 							{ __( 'From template', 'dhyan-product-options' ) }
 						</Button>
-						<Button variant="primary" onClick={ () => setEditing( emptyGroup() ) }>
+						<Button variant="primary" onClick={ () => openEditor( emptyGroup() ) }>
 							{ __( 'Add group', 'dhyan-product-options' ) }
 						</Button>
 					</>
@@ -451,20 +624,24 @@ const AddonBuilder = () => {
 					onRetry={ loadGroups }
 				/>
 			) : groups.length === 0 ? (
-				<EmptyState
-					title={ __( 'No add-on groups yet', 'dhyan-product-options' ) }
-					description={ __( 'A group is a set of options shown on a product page — gift wrap, engraving, a size chart. Start with a template, or build one from scratch.', 'dhyan-product-options' ) }
-					action={ (
-						<>
-							<Button variant="primary" onClick={ () => setEditing( emptyGroup() ) }>
-								{ __( 'Create your first group', 'dhyan-product-options' ) }
-							</Button>
-							<Button variant="secondary" onClick={ () => setTemplateOpen( true ) }>
-								{ __( 'Start from a template', 'dhyan-product-options' ) }
-							</Button>
-						</>
-					) }
-				/>
+				<section className="saue-card saue-first-group">
+					<div className="saue-first-group__header">
+						<h2 className="saue-first-group__title">{ __( 'Add options to your first product', 'dhyan-product-options' ) }</h2>
+						<p className="saue-first-group__text">
+							{ __( 'Pick a starting point. It opens in the editor, where you choose the product and change any label or price. Nothing changes in your store until you save.', 'dhyan-product-options' ) }
+						</p>
+					</div>
+					<StarterGroups withBlank onUse={ startFrom } />
+					<p className="saue-first-group__footer">
+						<span>{ __( 'Example prices are in your store currency. Check them before you save.', 'dhyan-product-options' ) }</span>
+						<Button variant="link" onClick={ () => setImportOpen( true ) }>
+							{ __( 'Import a group from a JSON file', 'dhyan-product-options' ) }
+						</Button>
+						<ExternalLink href={ demoUrl() }>
+							{ __( 'See an example on our demo store', 'dhyan-product-options' ) }
+						</ExternalLink>
+					</p>
+				</section>
 			) : (
 				<>
 					<dl className="saue-summary">
@@ -594,12 +771,17 @@ const AddonBuilder = () => {
 											<button
 												type="button"
 												className="saue-list__name"
-												onClick={ () => setEditing( group ) }
+												onClick={ () => openEditor( group ) }
 											>
 												{ group.name }
 											</button>
 											{ group.status !== 'active' && (
 												<StatusBadge status={ group.status } />
+											) }
+											{ assignmentBadge( group ) && (
+												<span className={ `saue-badge saue-badge--assignment saue-badge--${ assignmentBadge( group ).status }` }>
+													{ assignmentBadge( group ).label }
+												</span>
 											) }
 										</div>
 										{ group.description && (
@@ -611,7 +793,7 @@ const AddonBuilder = () => {
 										className="saue-list__col saue-list__col--scope"
 										data-label={ __( 'Shown on', 'dhyan-product-options' ) }
 									>
-										{ SCOPE_LABELS[ group.scope ] || group.scope }
+										{ shownOnLabel( group, names ) }
 									</div>
 
 									<div className="saue-list__col saue-list__col--num" data-label={ __( 'Fields', 'dhyan-product-options' ) }>
@@ -628,22 +810,20 @@ const AddonBuilder = () => {
 
 									<div className="saue-list__col saue-list__col--live" data-label={ __( 'Live', 'dhyan-product-options' ) }>
 										<FormToggle
-											/* translators: %s: add-on group name. */
-											aria-label={ sprintf( __( 'Show "%s" on the storefront', 'dhyan-product-options' ), group.name ) }
+											aria-label={ sprintf( /* translators: %s: add-on group name. */ __( 'Show "%s" on the storefront', 'dhyan-product-options' ), group.name ) }
 											checked={ group.status === 'active' }
 											disabled={ togglingId === group.id }
-											onChange={ ( event ) => toggleGroupStatus( group, event.target.checked ) }
+											onChange={ ( event ) => requestToggle( group, event.target.checked ) }
 										/>
 									</div>
 
 									<div className="saue-list__col saue-list__col--actions">
-										<Button variant="secondary" onClick={ () => setEditing( group ) }>
+										<Button variant="secondary" onClick={ () => openEditor( group ) }>
 											{ __( 'Edit', 'dhyan-product-options' ) }
 										</Button>
 										<DropdownMenu
 											icon="ellipsis"
-											/* translators: %s: name of the add-on group or field */
-											label={ sprintf( __( 'More actions for "%s"', 'dhyan-product-options' ), group.name ) }
+											label={ sprintf( /* translators: %s: name of the add-on group or field */ __( 'More actions for "%s"', 'dhyan-product-options' ), group.name ) }
 											popoverProps={ { placement: 'bottom-end' } }
 										>
 											{ ( { onClose } ) => (
@@ -723,7 +903,12 @@ const AddonBuilder = () => {
 				isOpen={ templateOpen }
 				onClose={ () => setTemplateOpen( false ) }
 				onSelect={ createFromTemplate }
+				onStarter={ ( starter ) => {
+					setTemplateOpen( false );
+					startFrom( starter );
+				} }
 			/>
+			{ storeWideDialog }
 			<ConfirmDialog
 				isOpen={ !! pendingDelete }
 				title={ __( 'Delete add-on group?', 'dhyan-product-options' ) }

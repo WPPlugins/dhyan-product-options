@@ -4,7 +4,7 @@ Tags: woocommerce, product add-ons, product options, custom fields, file upload
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,7 +76,7 @@ See [what Pro adds](https://dhyansoftware.com/smart-addons/). The free plugin wo
 
 Dhyan Product Options does not connect to any external service. It sends no store, order or shopper data anywhere, loads nothing from a CDN, and bundles its own scripts, styles and font (Inter, SIL Open Font License 1.1).
 
-The admin Help page links to the documentation on dhyansoftware.com and to the support email address. These are ordinary links; nothing is sent unless you open them.
+The plugin's admin pages and its row on the Plugins screen link to pages on dhyansoftware.com (the documentation, a demo store and a page about the paid add-on plugin), to the WordPress.org support forum and to the support email address. These are ordinary links with no tracking parameters; nothing is sent unless you open them.
 
 What the plugin stores on your site:
 
@@ -176,6 +176,23 @@ Please do not post security issues in the public support forum. Email security r
 
 == Changelog ==
 
+= 1.1.0 =
+* Option groups now need a product, a category or "All products" chosen on purpose. A group with nothing chosen is never shown and cannot be made live.
+* New option groups start on one product. The product and category fields search as you type, so any product in the store can be chosen.
+* Choosing "All products" asks for a confirmation before the group goes live on every product.
+* New starter groups (gift options, engraving, upload your design) on the empty Add-on groups page and in "From template".
+* After saving, a link opens the product page the group is live on.
+* Groups saved before this version without a product or category are marked in the list, with one notice on the plugin's pages.
+* Editing a group through the REST API without "assignments" now keeps its products and categories (before, it made the group store-wide); without "status" it keeps its status (before, it was switched live).
+* The product field in the group editor also finds products that are still drafts.
+* "Exclude global add-on groups" on a product now also hides groups that were made store-wide by default.
+* The Help page lists what is free and what the paid add-on adds; the Plugins screen links to the documentation and the support forum.
+* Developers: POST /saue/v1/addons now answers 422 with a code (for example saue_assignments_required) when "assignments" is missing or invalid.
+* Cart: the price of a product in the cart now follows the product's current price, so a price change or an ended sale reaches carts that already hold the product.
+* Product page: on a variable product, the add-ons total is shown only after a variation is chosen.
+* Product page: the variation row, price and add-ons box keep the full form width and stay left-aligned on themes that centre the add-to-cart form.
+* After an update that changes only the storefront stylesheet, visitors get the new file at once instead of a cached copy.
+
 = 1.0.1 =
 * Lower minimum versions: WordPress 6.6, PHP 8.0, WooCommerce 9.5.
 * Block checkout on WooCommerce 9.5 to 9.8: a file uploaded with an order is linked to that order when it is placed, as on newer WooCommerce, also after a declined payment.
@@ -184,6 +201,9 @@ Please do not post security issues in the public support forum. Email security r
 * First release on WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Every group now needs a product, a category or a confirmed "All products". Older groups that applied store-wide keep showing and are badged in the list for you to confirm. Cart prices now follow later price changes.
 
 = 1.0.1 =
 Lowers the minimum versions to WordPress 6.6, PHP 8.0 and WooCommerce 9.5.

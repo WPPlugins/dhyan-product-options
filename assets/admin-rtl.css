@@ -1769,10 +1769,6 @@
 		padding-top: 4rem;
 		padding-bottom: 4rem;
 }
-.py-4 {
-		padding-top: 1rem;
-		padding-bottom: 1rem;
-}
 .text-center {
 		text-align: center;
 }
@@ -2731,5 +2727,205 @@ body.saue-admin-page .wrap.saue-admin > h1 {
 .saue-admin .components-form-toggle:not(.is-checked):hover .components-form-toggle__track {
 	background: #94a3b8 !important;
 	border-color: #94a3b8 !important;
+}
+
+/* ── First group: starter cards (onboarding W3, 2026-11-25) ── */
+.saue-admin .saue-first-group {
+	padding: 1.5rem;
+}
+
+.saue-admin .saue-first-group__title {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: var(--saue-ui-foreground);
+}
+
+.saue-admin .saue-first-group__text {
+	margin: 0.5rem 0 1.25rem;
+	max-width: 42rem;
+	font-size: 13px;
+	line-height: 1.55;
+	color: var(--saue-ui-muted);
+}
+
+.saue-admin .saue-starters {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.saue-admin .saue-starters__card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 1rem;
+	border: 1px solid var(--saue-ui-border);
+	border-radius: var(--saue-ui-radius-control);
+	background: #fff;
+}
+
+.saue-admin .saue-starters__title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--saue-ui-foreground);
+}
+
+.saue-admin .saue-starters__summary {
+	flex: 1;
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--saue-ui-muted);
+}
+
+.saue-admin .saue-starters__card .components-button {
+	align-self: flex-start;
+}
+
+.saue-admin .saue-first-group__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1.25rem;
+	margin: 1.25rem 0 0;
+	font-size: 13px;
+	color: var(--saue-ui-muted);
+}
+
+.saue-admin .saue-template-section {
+	margin-bottom: 1.5rem;
+}
+
+.saue-admin .saue-template-section__title {
+	margin: 0 0 0.75rem;
+	font-size: 13px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: var(--saue-ui-muted);
+}
+
+/* ── Where a group appears (P3 + onboarding W2/W4) ── */
+.saue-admin .saue-target-picker {
+	position: relative;
+}
+
+.saue-admin .saue-target-picker__count {
+	margin: 0 0 0.5rem;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--saue-ui-foreground);
+}
+
+.saue-admin .saue-target-picker__spinner {
+	position: absolute;
+	top: 0;
+	inset-inline-end: 0;
+	margin: 0;
+}
+
+.saue-admin .saue-target-picker .has-error .components-combobox-control__suggestions-container {
+	border-color: var(--saue-ui-danger);
+}
+
+.saue-admin .saue-field-error {
+	margin: 0.375rem 0 0;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--saue-ui-danger-text);
+}
+
+.saue-admin .saue-badge--assignment {
+	margin-inline-start: 0.375rem;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.saue-admin .saue-badge--needs_assignment {
+	background: rgba(239, 68, 68, 0.1);
+	color: var(--saue-ui-danger-text);
+}
+
+.saue-admin .saue-badge--store_wide_unconfirmed {
+	background: rgba(245, 158, 11, 0.12);
+	color: var(--saue-ui-warning-text);
+}
+
+.saue-admin .saue-starter-notice {
+	margin: 0 0 1.25rem;
+}
+
+/* ── Toast links (onboarding S4: "View product page") ── */
+.saue-admin .saue-toast__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin-top: 0.375rem;
+}
+
+.saue-admin .saue-toast__action {
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--saue-ui-primary-text);
+	text-decoration: underline;
+}
+
+/* ── Pro hints and the Help page's Free/Pro section (W5, W6) ── */
+.saue-admin .saue-pro-hint .components-external-link {
+	white-space: nowrap;
+}
+
+.saue-admin .saue-free-pro {
+	margin-bottom: 1.5rem;
+}
+
+.saue-admin .saue-free-pro__body {
+	padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.saue-admin .saue-free-pro__intro,
+.saue-admin .saue-free-pro__last {
+	margin: 0 0 1rem;
+	max-width: 46rem;
+	font-size: 13px;
+	line-height: 1.55;
+	color: var(--saue-ui-foreground);
+}
+
+.saue-admin .saue-free-pro__last {
+	margin: 1rem 0 0;
+	color: var(--saue-ui-muted);
+}
+
+.saue-admin .saue-free-pro__lists {
+	display: grid;
+	gap: 1.25rem;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	margin-bottom: 1rem;
+}
+
+.saue-admin .saue-free-pro__heading {
+	margin: 0 0 0.5rem;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--saue-ui-foreground);
+}
+
+.saue-admin .saue-free-pro__list {
+	margin: 0;
+	padding-inline-start: 1.25rem;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--saue-ui-foreground);
 }
 

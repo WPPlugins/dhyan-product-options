@@ -198,6 +198,7 @@ const App = ( { config } ) => {
 			<PriceSummary
 				productId={ config.productId }
 				variationId={ variationId }
+				isVariable={ isVariable }
 				quantity={ quantity }
 				addonGroups={ addonGroups }
 				selectedAddons={ selectedAddons }

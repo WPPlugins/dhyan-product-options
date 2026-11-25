@@ -133,14 +133,10 @@ class CartHooks {
             return $cart_item_data;
         }
 
+        // No copy of the product price is kept on the cart item: the base
+        // price is read live (PricingHooks::resolveBasePrice()), so a later
+        // price, sale or currency change reaches the cart.
         $cart_item_data['saue_addons'] = $addons;
-
-        $lookup_id = $variation_id > 0 ? $variation_id : $product_id;
-        $product   = wc_get_product($lookup_id);
-
-        if ($product instanceof \WC_Product) {
-            $cart_item_data['saue_base_price'] = (float) $product->get_price('edit');
-        }
 
         return $cart_item_data;
     }
@@ -157,10 +153,6 @@ class CartHooks {
 
         if (isset($values['saue_ab'])) {
             $cart_item['saue_ab'] = $this->cart_validation->sanitizeContext($values['saue_ab']);
-        }
-
-        if (isset($values['saue_base_price'])) {
-            $cart_item['saue_base_price'] = (float) $values['saue_base_price'];
         }
 
         return $cart_item;

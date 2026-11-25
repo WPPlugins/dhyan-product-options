@@ -3,8 +3,11 @@ import apiFetch from '@wordpress/api-fetch';
 import { Button, Modal, Spinner } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import { MODAL_OVERLAY_CLASS } from '../ui/ConfirmDialog';
+import StarterGroups from './StarterGroups';
 
-const TemplatePickerModal = ( { isOpen, onClose, onSelect } ) => {
+// Onboarding S2: the starters sit above the merchant's own templates, so the
+// modal never opens on "No templates yet" alone.
+const TemplatePickerModal = ( { isOpen, onClose, onSelect, onStarter = null } ) => {
 	const [ templates, setTemplates ] = useState( [] );
 	const [ loading, setLoading ] = useState( false );
 
@@ -29,10 +32,17 @@ const TemplatePickerModal = ( { isOpen, onClose, onSelect } ) => {
 			onRequestClose={ onClose }
 			overlayClassName={ MODAL_OVERLAY_CLASS }
 		>
+			{ onStarter && (
+				<section className="saue-template-section">
+					<h2 className="saue-template-section__title">{ __( 'Starter groups', 'dhyan-product-options' ) }</h2>
+					<StarterGroups onUse={ onStarter } />
+				</section>
+			) }
+			<h2 className="saue-template-section__title">{ __( 'Your templates', 'dhyan-product-options' ) }</h2>
 			{ loading ? (
 				<Spinner />
 			) : templates.length === 0 ? (
-				<p>{ __( 'No templates yet. Save an existing group as a template first.', 'dhyan-product-options' ) }</p>
+				<p className="text-sm text-muted">{ __( 'No templates yet. Save an existing group as a template first.', 'dhyan-product-options' ) }</p>
 			) : (
 				<ul className="saue-template-list">
 					{ templates.map( ( template ) => (

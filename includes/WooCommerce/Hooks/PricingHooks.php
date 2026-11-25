@@ -214,13 +214,19 @@ class PricingHooks {
     }
 
     /**
+     * The product's own price right now, before any add-on is added.
+     *
+     * Read from a freshly loaded product, never from the cart item's own
+     * product object (modifyCartItemPrices() overwrites that price with base
+     * plus add-ons) and never from a copy kept on the cart item: a copy goes
+     * stale when the merchant changes the price, a sale starts or ends, or a
+     * currency switcher changes the currency, and the cart then charges the
+     * old amount. The price filters WooCommerce itself applies (sales,
+     * currency, role-based prices) apply here too, as in the price preview.
+     *
      * @param array<string, mixed> $cart_item
      */
     public static function resolveBasePrice(array $cart_item): float {
-        if (isset($cart_item['saue_base_price'])) {
-            return (float) $cart_item['saue_base_price'];
-        }
-
         $lookup_id = ! empty($cart_item['variation_id'])
             ? (int) $cart_item['variation_id']
             : (int) ($cart_item['product_id'] ?? 0);
@@ -235,6 +241,6 @@ class PricingHooks {
             return 0.0;
         }
 
-        return (float) $product->get_price('edit');
+        return (float) $product->get_price();
     }
 }

@@ -11,6 +11,7 @@ namespace SmartAddOns\Core\Core;
 
 use SmartAddOns\Core\Addons\AddonRepository;
 use SmartAddOns\Core\Addons\AddonValidator;
+use SmartAddOns\Core\Addons\AssignmentRules;
 use SmartAddOns\Core\Addons\GroupExchange;
 use SmartAddOns\Core\Extensions\AuthoringPolicyRegistry;
 use SmartAddOns\Core\Extensions\ExtensionApi;
@@ -245,6 +246,8 @@ class Plugin {
             )
         );
         $this->container->singleton(GroupExchange::class, static fn (): GroupExchange => new GroupExchange());
+        // P3: every REST write names where a group appears (2026-11-25).
+        $this->container->singleton(AssignmentRules::class, static fn (): AssignmentRules => new AssignmentRules());
         $this->container->singleton(
             AuthoringGuard::class,
             fn (Container $c): AuthoringGuard => new AuthoringGuard(

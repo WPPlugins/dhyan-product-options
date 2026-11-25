@@ -58,7 +58,7 @@ const ImportExportModal = ( { isOpen, onClose, onImported } ) => {
 				data: payload,
 			} );
 
-			onImported( response.group );
+			onImported( response.group, Array.isArray( response.warnings ) ? response.warnings : [] );
 			handleClose();
 		} catch ( importError ) {
 			setError( importError?.message || __( 'Import failed. Check the JSON format and try again.', 'dhyan-product-options' ) );

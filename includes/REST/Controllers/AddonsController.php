@@ -11,6 +11,8 @@ namespace SmartAddOns\Core\REST\Controllers;
 
 use SmartAddOns\Core\Addons\AddonRepository;
 use SmartAddOns\Core\Addons\AddonValidator;
+use SmartAddOns\Core\Addons\AssignmentError;
+use SmartAddOns\Core\Addons\AssignmentRules;
 use SmartAddOns\Core\Addons\GroupExchange;
 use SmartAddOns\Core\Core\Container;
 use SmartAddOns\Core\Extensions\AuthoringGuard;
@@ -25,7 +27,11 @@ class AddonsController {
     public function __construct(private Container $container) {}
 
     public function index(WP_REST_Request $request): WP_REST_Response {
-        $groups = $this->container->make(AddonRepository::class)->getAllGroupsForAdmin();
+        $rules  = $this->assignmentRules();
+        $groups = array_map(
+            static fn (array $group): array => $rules->withStatus($group),
+            $this->container->make(AddonRepository::class)->getAllGroupsForAdmin()
+        );
 
         return new WP_REST_Response(['groups' => $groups], 200);
     }
@@ -38,12 +44,21 @@ class AddonsController {
             return new WP_REST_Response(['message' => __('Group not found.', 'dhyan-product-options')], 404);
         }
 
-        return new WP_REST_Response(['group' => $group], 200);
+        return new WP_REST_Response(['group' => $this->assignmentRules()->withStatus($group)], 200);
     }
 
+    /**
+     * Checks run in this order and nothing is written when one fails (P3 O1):
+     * group name (422) → fields (422) → assignments (422) → Pro authoring guard (403).
+     */
     public function create(WP_REST_Request $request): WP_REST_Response {
+        $params    = (array) $request->get_json_params();
         $validator = $this->container->make(AddonValidator::class);
-        $payload   = $validator->sanitizeGroupPayload((array) $request->get_json_params());
+        $payload   = $validator->sanitizeGroupPayload($params);
+
+        if ($payload === null) {
+            return new WP_REST_Response(['message' => __('Group name is required.', 'dhyan-product-options')], 422);
+        }
 
         $fields = $this->sanitizeFieldsFromRequest($request, $validator);
 
@@ -51,11 +66,17 @@ class AddonsController {
             return new WP_REST_Response(['message' => $fields->get_error_message()], 422);
         }
 
-        $assignments = $this->sanitizeAssignmentsFromRequest($request);
+        // P3 A1–A7: a group never becomes store-wide because nothing was sent.
+        $checked = $this->assignmentRules()->validate(
+            array_key_exists('assignments', $params) ? $params['assignments'] : null,
+            isset($params['scope']) ? (string) $params['scope'] : null
+        );
 
-        if ($payload === null) {
-            return new WP_REST_Response(['message' => __('Group name is required.', 'dhyan-product-options')], 422);
+        if ($checked instanceof AssignmentError) {
+            return self::assignmentErrorResponse($checked);
         }
+
+        $payload['scope'] = $checked['scope'];
 
         $blocked = $this->proGuard()->blockReasonForGroup($fields, is_array($payload['settings'] ?? null) ? $payload['settings'] : [], null);
 
@@ -66,21 +87,28 @@ class AddonsController {
         $group_id = $this->container->make(AddonRepository::class)->createGroup(
             $payload,
             $fields,
-            $assignments
+            $checked['assignments']
         );
 
         $group = $this->container->make(AddonRepository::class)->getGroupById($group_id);
 
-        return new WP_REST_Response(['group' => $group], 201);
+        return new WP_REST_Response(['group' => $group !== null ? $this->assignmentRules()->withStatus($group) : null], 201);
     }
 
     public function update(WP_REST_Request $request): WP_REST_Response {
         $group_id  = (int) $request->get_param('id');
+        $params    = (array) $request->get_json_params();
         $validator = $this->container->make(AddonValidator::class);
+        $rules     = $this->assignmentRules();
         // The stored group: settings and price rows this site does not
         // understand keep their stored values (D-14A S4 decision C).
         $existing  = $this->container->make(AddonRepository::class)->getGroupById($group_id);
-        $payload   = $validator->sanitizeGroupPayload((array) $request->get_json_params(), $existing ?? []);
+
+        if ($existing === null) {
+            return new WP_REST_Response(['message' => __('Group not found.', 'dhyan-product-options')], 404);
+        }
+
+        $payload = $validator->sanitizeGroupPayload($params, $existing);
 
         if ($payload === null) {
             return new WP_REST_Response(['message' => __('Group name is required.', 'dhyan-product-options')], 422);
@@ -92,7 +120,37 @@ class AddonsController {
             return new WP_REST_Response(['message' => $fields->get_error_message()], 422);
         }
 
-        $assignments = $this->sanitizeAssignmentsFromRequest($request);
+        $sent_scope = isset($params['scope']) ? (string) $params['scope'] : null;
+
+        if (array_key_exists('assignments', $params)) {
+            // U2: an empty list is refused; the stored rows stay as they are.
+            $checked = $rules->validate($params['assignments'], $sent_scope);
+
+            if ($checked instanceof AssignmentError) {
+                return self::assignmentErrorResponse($checked);
+            }
+
+            $assignments      = $checked['assignments'];
+            $payload['scope'] = $checked['scope'];
+            $has_assignment   = true;
+        } else {
+            // U1: no "assignments" key keeps the stored rows and scope (before,
+            // a name-only PATCH replaced them with a store-wide row).
+            $stored_scope = (string) ($existing['scope'] ?? 'product');
+
+            if ($sent_scope !== null && sanitize_key($sent_scope) !== $stored_scope) {
+                return self::assignmentErrorResponse(AssignmentError::scopeMismatch(sanitize_key($sent_scope), $stored_scope));
+            }
+
+            $assignments      = [];
+            $payload['scope'] = $stored_scope;
+            $has_assignment   = $rules->hasValidAssignment($existing);
+        }
+
+        // U3 / A8: only a group with somewhere to appear can be live.
+        if (($payload['status'] ?? '') === 'active' && ! $has_assignment) {
+            return self::assignmentErrorResponse(AssignmentError::needsAssignment());
+        }
 
         $blocked  = $this->proGuard()->blockReasonForGroup($fields, is_array($payload['settings'] ?? null) ? $payload['settings'] : [], $existing);
 
@@ -109,7 +167,7 @@ class AddonsController {
 
         $group = $this->container->make(AddonRepository::class)->getGroupById($group_id);
 
-        return new WP_REST_Response(['group' => $group], 200);
+        return new WP_REST_Response(['group' => $group !== null ? $rules->withStatus($group) : null], 200);
     }
 
     public function delete(WP_REST_Request $request): WP_REST_Response {
@@ -134,6 +192,8 @@ class AddonsController {
             return new WP_REST_Response(['message' => $blocked], 403);
         }
 
+        // D1: the copy gets the source's assignments exactly; an unassigned
+        // source gives an unassigned draft (AddonRepository::cloneGroup()).
         $new_group_id = $repository->duplicateGroup($group_id);
 
         if ($new_group_id <= 0) {
@@ -142,7 +202,7 @@ class AddonsController {
 
         $group = $repository->getGroupById($new_group_id);
 
-        return new WP_REST_Response(['group' => $group], 201);
+        return new WP_REST_Response(['group' => $group !== null ? $this->assignmentRules()->withStatus($group) : null], 201);
     }
 
     public function templates(WP_REST_Request $request): WP_REST_Response {
@@ -196,10 +256,27 @@ class AddonsController {
             return new WP_REST_Response(['message' => $blocked], 403);
         }
 
-        $new_group_id = $repository->createFromTemplate(
-            $template_id,
-            is_array($params) ? $params : []
-        );
+        $overrides = is_array($params) ? $params : [];
+
+        // T1: without "assignments" or "scope" the new draft has no assignment
+        // (it is shown nowhere until someone chooses). With either, A1–A7 apply.
+        if (array_key_exists('assignments', $overrides) || isset($overrides['scope'])) {
+            $checked = $this->assignmentRules()->validate(
+                self::templateAssignments($overrides),
+                isset($overrides['scope']) && array_key_exists('assignments', $overrides) ? (string) $overrides['scope'] : null
+            );
+
+            if ($checked instanceof AssignmentError) {
+                return self::assignmentErrorResponse($checked);
+            }
+
+            $overrides['assignments'] = $checked['assignments'];
+            $overrides['scope']       = $checked['scope'];
+        } else {
+            unset($overrides['assignments'], $overrides['scope'], $overrides['target_id']);
+        }
+
+        $new_group_id = $repository->createFromTemplate($template_id, $overrides);
 
         if ($new_group_id <= 0) {
             return new WP_REST_Response(['message' => __('Could not create group from template.', 'dhyan-product-options')], 500);
@@ -207,7 +284,7 @@ class AddonsController {
 
         $group = $repository->getGroupById($new_group_id);
 
-        return new WP_REST_Response(['group' => $group], 201);
+        return new WP_REST_Response(['group' => $group !== null ? $this->assignmentRules()->withStatus($group) : null], 201);
     }
 
     public function export(WP_REST_Request $request): WP_REST_Response {
@@ -257,6 +334,12 @@ class AddonsController {
             return new WP_REST_Response(['message' => $blocked], 403);
         }
 
+        // I1: targets this store does not have are left out and reported;
+        // with nothing usable left the draft has no assignment (never store-wide).
+        $import                   = $this->assignmentRules()->forImport($parsed['assignments']);
+        $parsed['assignments']    = $import['assignments'];
+        $parsed['group']['scope'] = $import['scope'];
+
         $repository = $this->container->make(AddonRepository::class);
         $group_id   = $repository->importFromExchange($parsed, $exchange);
 
@@ -266,7 +349,10 @@ class AddonsController {
 
         $group = $repository->getGroupById($group_id);
 
-        return new WP_REST_Response(['group' => $group], 201);
+        return new WP_REST_Response([
+            'group'    => $group !== null ? $this->assignmentRules()->withStatus($group) : null,
+            'warnings' => $import['warnings'],
+        ], 201);
     }
 
     public function forProduct(WP_REST_Request $request): WP_REST_Response {
@@ -426,37 +512,39 @@ class AddonsController {
         return $sanitized;
     }
 
+    private function assignmentRules(): AssignmentRules {
+        return $this->container->make(AssignmentRules::class);
+    }
+
     /**
-     * @return array<int, array<string, mixed>>
+     * HTTP 422 for a refused assignment list (P3 §4.3). `message` stays where
+     * the admin app reads it; `code` and `data.field` let scripts branch.
      */
-    private function sanitizeAssignmentsFromRequest(WP_REST_Request $request): array {
-        $params      = (array) $request->get_json_params();
-        $assignments = $params['assignments'] ?? [];
+    public static function assignmentErrorResponse(AssignmentError $error): WP_REST_Response {
+        return new WP_REST_Response([
+            'code'    => $error->code,
+            'message' => $error->message,
+            'data'    => ['status' => 422, 'field' => 'assignments'],
+        ], 422);
+    }
 
-        if (! is_array($assignments)) {
-            return [['target_type' => 'global', 'target_id' => null]];
+    /**
+     * Create-from-template accepts "assignments", or the older "scope" plus
+     * "target_id" (AddonGroupDisplayOrderTest sends `scope: global`).
+     *
+     * @param array<string, mixed> $overrides
+     */
+    private static function templateAssignments(array $overrides): mixed {
+        if (array_key_exists('assignments', $overrides)) {
+            return $overrides['assignments'];
         }
 
-        $sanitized = [];
+        $scope = sanitize_key((string) ($overrides['scope'] ?? ''));
 
-        foreach ($assignments as $assignment) {
-            if (! is_array($assignment)) {
-                continue;
-            }
-
-            $target_type = sanitize_key((string) ($assignment['target_type'] ?? 'global'));
-
-            if (! in_array($target_type, ['product', 'category', 'global'], true)) {
-                continue;
-            }
-
-            $sanitized[] = [
-                'target_type' => $target_type,
-                'target_id'   => isset($assignment['target_id']) ? absint($assignment['target_id']) : null,
-            ];
-        }
-
-        return $sanitized !== [] ? $sanitized : [['target_type' => 'global', 'target_id' => null]];
+        return [[
+            'target_type' => $scope,
+            'target_id'   => $scope === 'global' ? null : ($overrides['target_id'] ?? null),
+        ]];
     }
 
     /**

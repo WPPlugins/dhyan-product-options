@@ -3,7 +3,14 @@ import { __, sprintf } from '@wordpress/i18n';
 import { sauePublicFetch } from '../utils/api';
 import { filterVisibleGroups } from '../utils/evaluateConditions';
 
-const PriceSummary = ( { productId, variationId = 0, quantity = 1, addonGroups = [], selectedAddons } ) => {
+const PriceSummary = ( {
+	productId,
+	variationId = 0,
+	isVariable = false,
+	quantity = 1,
+	addonGroups = [],
+	selectedAddons,
+} ) => {
 	const [ priceData, setPriceData ] = useState( null );
 	const [ loading, setLoading ] = useState( false );
 
@@ -32,8 +39,12 @@ const PriceSummary = ( { productId, variationId = 0, quantity = 1, addonGroups =
 		return filtered;
 	}, [ addonGroups, selectedAddons ] );
 
+	// A variable product has no price until the shopper picks a variation;
+	// pricing the cheapest one would show a total for something not chosen.
+	const awaitingVariation = isVariable && variationId <= 0;
+
 	useEffect( () => {
-		if ( Object.keys( visibleAddons ).length === 0 ) {
+		if ( awaitingVariation || Object.keys( visibleAddons ).length === 0 ) {
 			setPriceData( null );
 			return undefined;
 		}
@@ -75,9 +86,9 @@ const PriceSummary = ( { productId, variationId = 0, quantity = 1, addonGroups =
 			clearTimeout( timeout );
 			controller.abort();
 		};
-	}, [ productId, variationId, quantity, visibleAddons ] );
+	}, [ productId, variationId, quantity, visibleAddons, awaitingVariation ] );
 
-	if ( ! priceData && ! loading ) {
+	if ( awaitingVariation || ( ! priceData && ! loading ) ) {
 		return null;
 	}
 

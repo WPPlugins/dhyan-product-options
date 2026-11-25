@@ -8,6 +8,7 @@
 import { applyFilters } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import { ADMIN_HOOKS } from '../extensionPoints';
+import { formulaHint } from '../components/ui/ProHint';
 
 export const PRICING_TYPE_OPTIONS = [
 	{ label: __( 'Fixed amount', 'dhyan-product-options' ), value: 'fixed' },
@@ -29,11 +30,13 @@ export function pricingTypeOptions( pricingType, field = {} ) {
 
 /**
  * Help text for the Price type select, or undefined when nothing to explain.
+ * Without Pro the default is onboarding's Pro hint 1 (only while Pro is
+ * not active, so Pro's own `help ?? …` filter never sees it).
  *
  * @param {string} pricingType
  * @param {Object} [field]
  * @return {string|undefined}
  */
 export function pricingTypeHelp( pricingType, field = {} ) {
-	return applyFilters( ADMIN_HOOKS.pricingTypeHelp, undefined, { pricingType, field } );
+	return applyFilters( ADMIN_HOOKS.pricingTypeHelp, formulaHint(), { pricingType, field } );
 }

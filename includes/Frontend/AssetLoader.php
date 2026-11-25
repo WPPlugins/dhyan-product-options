@@ -20,6 +20,24 @@ class AssetLoader {
 
     public function __construct(private Container $container) {}
 
+    /**
+     * Cache-busting version for the storefront stylesheet.
+     *
+     * `assets/style-frontend.css` is copied into place after the webpack build,
+     * so the build's version hash (which covers the script) does not change when
+     * only the stylesheet changes. Browsers and page caches then keep serving
+     * the old file under the same URL (D-18 finding F7 check, 2026-11-25). The
+     * file's own content hash is added so any change to it changes the URL.
+     *
+     * @param string $base Version used for the script (build hash or plugin version).
+     * @param string $file Absolute path of the stylesheet.
+     */
+    public static function styleVersion(string $base, string $file): string {
+        $hash = is_readable($file) ? md5_file($file) : false;
+
+        return $hash === false ? $base : $base . '-' . substr($hash, 0, 8);
+    }
+
     public function enqueueFrontendAssets(): void {
         if (! function_exists('WC')) {
             return;
@@ -42,7 +60,7 @@ class AssetLoader {
             'saue-frontend',
             SAUE_CORE_URL . 'assets/style-frontend.css',
             [],
-            $version
+            self::styleVersion($version, SAUE_CORE_DIR . 'assets/style-frontend.css')
         );
 
         wp_add_inline_style(

@@ -17,12 +17,103 @@ declare(strict_types=1);
 
 namespace SmartAddOns\Core\Admin;
 
+use SmartAddOns\Core\Core\LegacyRuntime;
+
 defined('ABSPATH') || exit;
 
 class AdminController {
 
     /** Top-level menu slug; also the "Add-on groups" page. */
     public const MENU_SLUG = 'saue-dashboard';
+
+    /*
+     * Links shown on the Plugins screen and in the admin (onboarding plan
+     * §5 S1/S5, approved 2026-11-25). Plain URLs: no tracking parameters.
+     */
+    public const DOCS_URL     = 'https://dhyansoftware.com/docs/smart-addons/';
+    public const FORUM_URL    = 'https://wordpress.org/support/plugin/dhyan-product-options/';
+    public const DEMO_URL     = 'https://demo-smart-addons.dhyansoftware.com/';
+    public const PRO_INFO_URL = 'https://dhyansoftware.com/smart-addons/';
+
+    /** @var callable(): ?string Pro's version (LegacyRuntime::saueVersion()), null when Pro is not loaded. */
+    private $pro_version;
+
+    /** Main file of this plugin relative to the plugins folder. */
+    private string $basename;
+
+    /**
+     * @param callable|null $pro_version Returns Pro's version or null (tests replace it).
+     * @param string|null   $basename    Plugin basename (defaults to SAUE_CORE_BASE).
+     */
+    public function __construct(?callable $pro_version = null, ?string $basename = null) {
+        $this->pro_version = $pro_version ?? [LegacyRuntime::class, 'saueVersion'];
+        $this->basename    = $basename ?? (defined('SAUE_CORE_BASE') ? (string) constant('SAUE_CORE_BASE') : '');
+    }
+
+    /**
+     * Show information about Dhyan Product Options Pro (the Help section, the
+     * two hints and "What Pro adds"): only while Pro 2.x is not loaded.
+     */
+    public function showProInfo(): bool {
+        $version = ($this->pro_version)();
+        $show    = $version === null || LegacyRuntime::isLegacyVersion($version);
+
+        /**
+         * Whether the free plugin shows what Pro adds.
+         *
+         * @param bool $show False while Dhyan Product Options Pro is active.
+         */
+        return (bool) apply_filters('saue_show_pro_info', $show);
+    }
+
+    /**
+     * Plugins screen, before "Deactivate": a link to the add-on groups
+     * (filter `plugin_action_links_{basename}`, so only our row).
+     *
+     * @param array<string|int, string> $links
+     * @return array<string|int, string>
+     */
+    public function pluginActionLinks(array $links): array {
+        $groups = sprintf(
+            '<a href="%s">%s</a>',
+            esc_url(admin_url('admin.php?page=' . self::MENU_SLUG)),
+            esc_html__('Add-on groups', 'dhyan-product-options')
+        );
+
+        return ['saue_groups' => $groups] + $links;
+    }
+
+    /**
+     * Plugins screen, after "View details": documentation, the support forum
+     * and, without Pro, what Pro adds. Our row only; each opens in a new tab.
+     *
+     * @param array<int|string, string> $meta
+     * @return array<int|string, string>
+     */
+    public function pluginRowMeta(array $meta, string $file): array {
+        if ($this->basename === '' || $file !== $this->basename) {
+            return $meta;
+        }
+
+        $links = [
+            'saue_docs'  => [self::DOCS_URL, __('Documentation', 'dhyan-product-options')],
+            'saue_forum' => [self::FORUM_URL, __('Support forum', 'dhyan-product-options')],
+        ];
+
+        if ($this->showProInfo()) {
+            $links['saue_pro'] = [self::PRO_INFO_URL, __('What Pro adds', 'dhyan-product-options')];
+        }
+
+        foreach ($links as $key => [$url, $label]) {
+            $meta[ $key ] = sprintf(
+                '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+                esc_url($url),
+                esc_html($label)
+            );
+        }
+
+        return $meta;
+    }
 
     /**
      * Admin pages in menu order.
@@ -216,7 +307,7 @@ class AdminController {
                 'saue-frontend',
                 SAUE_CORE_URL . 'assets/style-frontend.css',
                 [],
-                $version
+                \SmartAddOns\Core\Frontend\AssetLoader::styleVersion($version, SAUE_CORE_DIR . 'assets/style-frontend.css')
             );
 
             wp_style_add_data('saue-frontend', 'rtl', 'replace');
@@ -272,8 +363,14 @@ class AdminController {
             'restUrl'      => esc_url_raw(rest_url()),
             'brandName'    => __('Dhyan Product Options', 'dhyan-product-options'),
             'brandVendor'  => __('by Dhyan Software', 'dhyan-product-options'),
-            'docsUrl'      => 'https://dhyansoftware.com/docs/smart-addons/',
+            'docsUrl'      => self::DOCS_URL,
             'supportEmail' => 'support@dhyansoftware.com',
+            // Onboarding W5: Help page cards and, without Pro, the Free/Pro
+            // section and the two hints (false while Pro 2.x is active).
+            'demoUrl'      => self::DEMO_URL,
+            'forumUrl'     => self::FORUM_URL,
+            'proInfoUrl'   => self::PRO_INFO_URL,
+            'showProInfo'  => $this->showProInfo(),
             // No customer-portal URL: only Pro has licences, so Pro adds
             // appPortalUrl through this filter (D-14A S5).
             'pluginUrl'    => SAUE_CORE_URL,

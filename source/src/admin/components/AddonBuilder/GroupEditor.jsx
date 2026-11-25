@@ -4,6 +4,7 @@ import { applyFilters } from '@wordpress/hooks';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import {
 	Button,
+	ComboboxControl,
 	DropdownMenu,
 	MenuGroup,
 	MenuItem,
@@ -29,6 +30,8 @@ import { DEFAULT_GROUP_PRIORITY, MAX_GROUP_PRIORITY, parsePriorityInput } from '
 import { pricingTypeHelp, pricingTypeOptions } from '../../utils/pricingTypes';
 import { isPriceTypeSupported, unsupportedGroupSettings } from '../../utils/supported';
 import { ADMIN_HOOKS, ExtensionItems } from '../../extensionPoints';
+import { changeScope, pickTarget, scopeOptions, targetIds } from '../../utils/groupAssignment';
+import { visibilityHint } from '../ui/ProHint';
 
 const usesOptionPricing = ( type ) => [ 'radio', 'dropdown', 'checkbox_group', 'image_select' ].includes( type );
 
@@ -463,8 +466,7 @@ const FieldEditor = ( {
 				<button
 					type="button"
 					className="saue-field-card__drag"
-					/* translators: %s: field label */
-					aria-label={ sprintf( __( 'Drag to reorder "%s"', 'dhyan-product-options' ), fieldTitle ) }
+					aria-label={ sprintf( /* translators: %s: field label */ __( 'Drag to reorder "%s"', 'dhyan-product-options' ), fieldTitle ) }
 					{ ...dragHandleProps }
 				>
 					<span className="dashicons dashicons-menu" aria-hidden="true" />
@@ -494,8 +496,7 @@ const FieldEditor = ( {
 				<div className="saue-field-card__actions">
 					<DropdownMenu
 						icon="ellipsis"
-						/* translators: %s: name of the add-on group or field */
-						label={ sprintf( __( 'More actions for "%s"', 'dhyan-product-options' ), fieldTitle ) }
+						label={ sprintf( /* translators: %s: name of the add-on group or field */ __( 'More actions for "%s"', 'dhyan-product-options' ), fieldTitle ) }
 						popoverProps={ { placement: 'bottom-end' } }
 					>
 						{ ( { onClose } ) => (
@@ -862,9 +863,131 @@ const UnsupportedSettingsNotice = ( { settings } ) => {
 	);
 };
 
-const GroupEditor = ( { group, onChange, onSave, onCancel, onExport, onSaveTemplate, saving, notice, onDismissNotice } ) => {
-	const [ lookupOptions, setLookupOptions ] = useState( [] );
-	const [ lookupLoading, setLookupLoading ] = useState( false );
+/**
+ * Searchable product or category picker (onboarding W2). Searches the lookup
+ * route as the merchant types and always asks for the saved targets by ID,
+ * so a saved product shows its name even when it is not among the first 20.
+ */
+const LOOKUP_DELAY = 300;
+
+const TargetPicker = ( { group, onChange, error, onNames } ) => {
+	const scope = group.scope;
+	const ids = targetIds( group );
+	const idsKey = ids.join( ',' );
+	const [ search, setSearch ] = useState( '' );
+	const [ options, setOptions ] = useState( [] );
+	const [ loading, setLoading ] = useState( false );
+
+	useEffect( () => {
+		setSearch( '' );
+	}, [ scope ] );
+
+	useEffect( () => {
+		if ( scope !== 'product' && scope !== 'category' ) {
+			setOptions( [] );
+			return undefined;
+		}
+
+		let cancelled = false;
+		const timer = setTimeout( () => {
+			const params = [];
+
+			if ( search.trim() !== '' ) {
+				params.push( `search=${ encodeURIComponent( search.trim() ) }` );
+			}
+
+			if ( idsKey !== '' ) {
+				params.push( `include=${ idsKey }` );
+			}
+
+			const base = scope === 'product' ? '/saue/v1/lookup/products' : '/saue/v1/lookup/categories';
+
+			setLoading( true );
+			apiFetch( { path: params.length ? `${ base }?${ params.join( '&' ) }` : base } )
+				.then( ( response ) => {
+					if ( cancelled ) {
+						return;
+					}
+
+					const items = ( scope === 'product' ? response.products : response.categories ) || [];
+					setOptions( items.map( ( item ) => ( { label: item.label, value: String( item.id ) } ) ) );
+
+					if ( onNames ) {
+						onNames( scope, items );
+					}
+				} )
+				.catch( () => {} )
+				.finally( () => {
+					if ( ! cancelled ) {
+						setLoading( false );
+					}
+				} );
+		}, search.trim() === '' ? 0 : LOOKUP_DELAY );
+
+		return () => {
+			cancelled = true;
+			clearTimeout( timer );
+		};
+	}, [ scope, search, idsKey ] );
+
+	const isProduct = scope === 'product';
+	const several = ids.length > 1;
+	// Built outside the JSX: a translators comment inside a JSX ternary is
+	// dropped by the build, and make-pot then warns (PR #161, 2026-11-25).
+	const productCount = sprintf(
+		/* translators: %d: number of products. */
+		_n( 'Assigned to %d product', 'Assigned to %d products', ids.length, 'dhyan-product-options' ),
+		ids.length
+	);
+	const categoryCount = sprintf(
+		/* translators: %d: number of product categories. */
+		_n( 'Assigned to %d category', 'Assigned to %d categories', ids.length, 'dhyan-product-options' ),
+		ids.length
+	);
+
+	return (
+		<FormField className="saue-target-picker">
+			{ several && (
+				<p className="saue-target-picker__count">
+					{ isProduct ? productCount : categoryCount }
+				</p>
+			) }
+			<ComboboxControl
+				label={ isProduct ? __( 'Product', 'dhyan-product-options' ) : __( 'Category', 'dhyan-product-options' ) }
+				placeholder={ isProduct ? __( 'Search products…', 'dhyan-product-options' ) : __( 'Search categories…', 'dhyan-product-options' ) }
+				help={ isProduct ? __( 'Type part of a product name.', 'dhyan-product-options' ) : __( 'Type part of a category name.', 'dhyan-product-options' ) }
+				value={ ids.length > 0 ? String( ids[ 0 ] ) : null }
+				options={ options }
+				onFilterValueChange={ setSearch }
+				onChange={ ( value ) => onChange( pickTarget( group, value ? parseInt( value, 10 ) : null ) ) }
+				className={ error ? 'has-error' : '' }
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+			/>
+			{ loading && <Spinner className="saue-target-picker__spinner" /> }
+			{ error && (
+				<p className="saue-field-error" role="alert">{ error }</p>
+			) }
+		</FormField>
+	);
+};
+
+const GroupEditor = ( {
+	group,
+	onChange,
+	onSave,
+	onCancel,
+	onExport,
+	onSaveTemplate,
+	saving,
+	notice,
+	onDismissNotice,
+	assignmentError = null,
+	onAssignmentChange,
+	starterName = null,
+	onDismissStarter,
+	onNames,
+} ) => {
 	const [ fieldTypeOptions, setFieldTypeOptions ] = useState( DEFAULT_FIELD_TYPE_OPTIONS );
 	const [ dragFieldIndex, setDragFieldIndex ] = useState( null );
 	const [ dropFieldIndex, setDropFieldIndex ] = useState( null );
@@ -891,30 +1014,6 @@ const GroupEditor = ( { group, onChange, onSave, onCancel, onExport, onSaveTempl
 			} )
 			.catch( () => {} );
 	}, [] );
-
-	useEffect( () => {
-		if ( group.scope === 'global' ) {
-			setLookupOptions( [] );
-			return;
-		}
-
-		setLookupLoading( true );
-		const path = group.scope === 'product'
-			? '/saue/v1/lookup/products'
-			: '/saue/v1/lookup/categories';
-
-		apiFetch( { path } )
-			.then( ( response ) => {
-				const items = group.scope === 'product'
-					? response.products
-					: response.categories;
-				setLookupOptions( ( items || [] ).map( ( item ) => ( {
-					label: item.label,
-					value: String( item.id ),
-				} ) ) );
-			} )
-			.finally( () => setLookupLoading( false ) );
-	}, [ group.scope ] );
 
 	const updateField = ( index, field ) => {
 		const fields = [ ...( group.fields || [] ) ];
@@ -1045,11 +1144,13 @@ const GroupEditor = ( { group, onChange, onSave, onCancel, onExport, onSaveTempl
 		setDropFieldIndex( null );
 	};
 
-	const currentTargetId = group.target_id
-		? String( group.target_id )
-		: group.assignments?.[ 0 ]?.target_id
-			? String( group.assignments[ 0 ].target_id )
-			: '';
+	const changeAssignment = ( next ) => {
+		onChange( next );
+
+		if ( onAssignmentChange ) {
+			onAssignmentChange();
+		}
+	};
 
 	return (
 		<AdminShell view="dashboard">
@@ -1060,6 +1161,16 @@ const GroupEditor = ( { group, onChange, onSave, onCancel, onExport, onSaveTempl
 			/>
 
 			<Toast notice={ notice } onDismiss={ onDismissNotice } />
+
+			{ starterName && (
+				<Notice status="info" className="saue-starter-notice" onRemove={ onDismissStarter }>
+					{ sprintf(
+						/* translators: %s: name of the starter group, e.g. Gift options. */
+						__( 'Started from "%s". Choose the product below, check the example prices, then save. The options show on that product as soon as you save.', 'dhyan-product-options' ),
+						starterName
+					) }
+				</Notice>
+			) }
 
 			<UnsupportedSettingsNotice settings={ group.settings } />
 
@@ -1084,33 +1195,22 @@ const GroupEditor = ( { group, onChange, onSave, onCancel, onExport, onSaveTempl
 					</FormField>
 					<FormField>
 						<SelectControl
-							label={ __( 'Scope', 'dhyan-product-options' ) }
+							label={ __( 'Shown on', 'dhyan-product-options' ) }
 							value={ group.scope }
-							options={ [
-								{ label: __( 'Global (all products)', 'dhyan-product-options' ), value: 'global' },
-								{ label: __( 'Specific product', 'dhyan-product-options' ), value: 'product' },
-								{ label: __( 'Product category', 'dhyan-product-options' ), value: 'category' },
-							] }
-							onChange={ ( value ) => updateGroup( 'scope', value ) }
+							options={ scopeOptions() }
+							help={ group.scope === 'global'
+								? __( 'Shows on every product in your store, including products you add later. To leave one out, tick "Exclude global add-on groups" on that product.', 'dhyan-product-options' )
+								: undefined }
+							onChange={ ( value ) => changeAssignment( changeScope( group, value ) ) }
 						/>
 					</FormField>
 					{ group.scope !== 'global' && (
-						lookupLoading
-							? (
-								<FormField className="flex items-center justify-center py-4">
-									<Spinner />
-								</FormField>
-							)
-							: (
-								<FormField>
-									<SelectControl
-										label={ group.scope === 'product' ? __( 'Product', 'dhyan-product-options' ) : __( 'Category', 'dhyan-product-options' ) }
-										value={ currentTargetId }
-										options={ [ { label: __( 'Select…', 'dhyan-product-options' ), value: '' }, ...lookupOptions ] }
-										onChange={ ( value ) => updateGroup( 'target_id', value ? parseInt( value, 10 ) : null ) }
-									/>
-								</FormField>
-							)
+						<TargetPicker
+							group={ group }
+							onChange={ changeAssignment }
+							error={ assignmentError }
+							onNames={ onNames }
+						/>
 					) }
 					<FormField>
 						<SelectControl
@@ -1121,6 +1221,7 @@ const GroupEditor = ( { group, onChange, onSave, onCancel, onExport, onSaveTempl
 								{ label: __( 'Inactive', 'dhyan-product-options' ), value: 'inactive' },
 								{ label: __( 'Draft', 'dhyan-product-options' ), value: 'draft' },
 							] }
+							help={ visibilityHint() }
 							onChange={ ( value ) => updateGroup( 'status', value ) }
 						/>
 					</FormField>

@@ -1121,6 +1121,25 @@
 	flex-direction: column;
 }
 
+/*
+ * We make the form a column, so we also set how its children line up. A theme
+ * that centres `form.cart` for a quantity + button row (`align-items: center`)
+ * would otherwise shrink the variation row, the price and this block to their
+ * content width and centre them (D-18 finding F7). The `.woocommerce` prefix
+ * lets this win over a theme rule of equal weight that loads after us.
+ */
+.woocommerce .wp-block-woocommerce-add-to-cart-with-options form.cart,
+.woocommerce .wc-block-add-to-cart-form form.cart {
+	align-items: flex-start;
+}
+
+.woocommerce .wp-block-woocommerce-add-to-cart-with-options form.cart > .variations,
+.woocommerce .wp-block-woocommerce-add-to-cart-with-options form.cart > .single_variation_wrap,
+.woocommerce .wc-block-add-to-cart-form form.cart > .variations,
+.woocommerce .wc-block-add-to-cart-form form.cart > .single_variation_wrap {
+	align-self: stretch;
+}
+
 .wp-block-woocommerce-add-to-cart-with-options form.cart .saue-addon-root,
 .wc-block-add-to-cart-form form.cart .saue-addon-root {
 	order: -1;

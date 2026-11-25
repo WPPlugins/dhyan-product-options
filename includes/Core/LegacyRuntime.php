@@ -36,10 +36,17 @@ final class LegacyRuntime {
 
     /** Is the combined 1.0.x runtime loaded in this request? */
     public static function detected(): bool {
-        return self::isLegacy(
-            defined('SAUE_VERSION') ? (string) constant('SAUE_VERSION') : null,
-            class_exists(self::LEGACY_CLASS)
-        );
+        return self::isLegacy(self::saueVersion(), class_exists(self::LEGACY_CLASS));
+    }
+
+    /**
+     * SAUE_VERSION, set by Dhyan Product Options Pro (and by the combined
+     * 1.0.x plugin), or null when neither is loaded. The admin uses it to
+     * hide the "What Pro adds" information while Pro 2.x is active
+     * (onboarding plan W5, 2026-11-25).
+     */
+    public static function saueVersion(): ?string {
+        return defined('SAUE_VERSION') ? (string) constant('SAUE_VERSION') : null;
     }
 
     /**

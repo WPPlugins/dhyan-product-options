@@ -99,7 +99,10 @@ class AddonValidator {
             $scope = 'product';
         }
 
-        $status = $payload['status'] ?? 'active';
+        // An update without "status" keeps the stored one (batch plan P10, seen
+        // on the demo 2026-11-25): before, a name-only PATCH made an inactive
+        // group live. A new group without "status" is still active.
+        $status = $payload['status'] ?? ($stored['status'] ?? 'active');
 
         return [
             'name'        => $name,

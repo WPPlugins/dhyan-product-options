@@ -5,6 +5,7 @@ import AdminShell from '../ui/AdminShell';
 import PageHeader from '../ui/PageHeader';
 import { brandAssetUrl, navUrl } from '../../utils/adminNav';
 import { ADMIN_HOOKS } from '../../extensionPoints';
+import { demoUrl, forumUrl, proInfoUrl, showProInfo } from '../../utils/proInfo';
 
 /**
  * The core's Help & Support content. Extensions (Pro: licence activation,
@@ -27,13 +28,30 @@ export const coreHelpContent = () => {
 				external: true,
 			},
 			{
+				id: 'demo',
+				icon: 'store',
+				title: __( 'Try the demo store', 'dhyan-product-options' ),
+				body: __( 'A demo store with a sample product and an option group you can edit.', 'dhyan-product-options' ),
+				href: demoUrl(),
+				label: __( 'Open the demo store', 'dhyan-product-options' ),
+				external: true,
+			},
+			{
+				id: 'forum',
+				icon: 'format-chat',
+				title: __( 'Support forum', 'dhyan-product-options' ),
+				body: __( 'Ask a question on the WordPress.org support forum.', 'dhyan-product-options' ),
+				href: forumUrl(),
+				label: __( 'Open the forum', 'dhyan-product-options' ),
+				external: true,
+			},
+			{
 				id: 'support',
 				icon: 'sos',
 				title: __( 'Support', 'dhyan-product-options' ),
 				body: __( 'Email us with your site URL and a short description of what you need.', 'dhyan-product-options' ),
 				href: `mailto:${ supportEmail }`,
-				/* translators: %s: support email address. */
-				label: sprintf( __( 'Email %s', 'dhyan-product-options' ), supportEmail ),
+				label: sprintf( /* translators: %s: support email address. */ __( 'Email %s', 'dhyan-product-options' ), supportEmail ),
 				external: true,
 			},
 		],
@@ -41,13 +59,13 @@ export const coreHelpContent = () => {
 		steps: [
 			{
 				title: __( 'Create an add-on group', 'dhyan-product-options' ),
-				body: __( 'A group is a set of options shown on a product page — gift wrap, engraving, a size choice. Start from a template if you prefer.', 'dhyan-product-options' ),
+				body: __( 'A group is a set of options shown on a product page — gift wrap, engraving, a size choice. Start from one of the starter groups on the Add-on groups page, or from a blank group.', 'dhyan-product-options' ),
 				view: 'dashboard',
 				linkLabel: __( 'Go to Add-on groups', 'dhyan-product-options' ),
 			},
 			{
 				title: __( 'Choose where it shows', 'dhyan-product-options' ),
-				body: __( 'Scope a group to every product, one product, or a product category. Several groups can apply to the same product; Display order decides which comes first.', 'dhyan-product-options' ),
+				body: __( 'Choose where each group appears: one product, a product category, or all products. New groups start on one product; widen one to a category or the whole store when you need to. A group with nothing chosen is never shown. Several groups can apply to the same product; Display order decides which comes first.', 'dhyan-product-options' ),
 				view: 'dashboard',
 				linkLabel: null,
 			},
@@ -60,6 +78,72 @@ export const coreHelpContent = () => {
 		],
 		notices: [],
 	};
+};
+
+/**
+ * What is free, and what Pro adds (onboarding §5 S5 and the §5.1 table).
+ * Only while Pro is not active. No prices, no buttons styled as ads.
+ */
+export const freeAndPro = () => ( {
+	free: [
+		__( '10 field types, including file upload, image select and date', 'dhyan-product-options' ),
+		__( 'Fixed or percentage prices, per item or once per line', 'dhyan-product-options' ),
+		__( 'Required fields and length, format or pattern checks', 'dhyan-product-options' ),
+		__( 'Show or hide fields based on other answers (AND/OR)', 'dhyan-product-options' ),
+		__( 'Groups for one product, a category or the whole store', 'dhyan-product-options' ),
+		__( 'Live total on the product page, in the classic and block checkout', 'dhyan-product-options' ),
+		__( 'Templates, duplicate, import and export', 'dhyan-product-options' ),
+		__( 'Appearance settings to match your theme', 'dhyan-product-options' ),
+	],
+	pro: [
+		__( 'Formula pricing, for prices worked out from the shopper\'s answers', 'dhyan-product-options' ),
+		__( 'Show a group only to chosen customer roles, or only between two dates', 'dhyan-product-options' ),
+		__( 'A collapsible (accordion) layout for long groups', 'dhyan-product-options' ),
+		__( 'Reports on the revenue your options bring in', 'dhyan-product-options' ),
+		__( 'A/B tests of option groups', 'dhyan-product-options' ),
+		__( 'Priority email support', 'dhyan-product-options' ),
+	],
+} );
+
+export const FreeAndProSection = () => {
+	if ( ! showProInfo() ) {
+		return null;
+	}
+
+	const { free, pro } = freeAndPro();
+
+	return (
+		<section className="saue-card saue-free-pro" data-testid="saue-free-pro">
+			<div className="saue-card__header">
+				<h2 className="saue-card__title">{ __( 'What is free, and what Pro adds', 'dhyan-product-options' ) }</h2>
+			</div>
+			<div className="saue-free-pro__body">
+				<p className="saue-free-pro__intro">
+					{ __( 'Everything on these screens is free: no trial, nothing that expires, and no limit on groups, fields or products. Dhyan Product Options Pro is a separate, paid add-on plugin for stores that need more.', 'dhyan-product-options' ) }
+				</p>
+				<div className="saue-free-pro__lists">
+					<div>
+						<h3 className="saue-free-pro__heading">{ __( 'Free', 'dhyan-product-options' ) }</h3>
+						<ul className="saue-free-pro__list">
+							{ free.map( ( item ) => <li key={ item }>{ item }</li> ) }
+						</ul>
+					</div>
+					<div>
+						<h3 className="saue-free-pro__heading">{ __( 'Dhyan Product Options Pro adds', 'dhyan-product-options' ) }</h3>
+						<ul className="saue-free-pro__list">
+							{ pro.map( ( item ) => <li key={ item }>{ item }</li> ) }
+						</ul>
+					</div>
+				</div>
+				<ExternalLink href={ proInfoUrl() } className="saue-help-link">
+					{ __( 'See what Pro adds', 'dhyan-product-options' ) }
+				</ExternalLink>
+				<p className="saue-free-pro__last">
+					{ __( 'Your options keep working whether or not you buy Pro.', 'dhyan-product-options' ) }
+				</p>
+			</div>
+		</section>
+	);
 };
 
 const HelpPanel = () => {
@@ -124,6 +208,8 @@ const HelpPanel = () => {
 					} ) }
 				</ol>
 			</section>
+
+			<FreeAndProSection />
 		</AdminShell>
 	);
 };

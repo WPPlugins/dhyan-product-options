@@ -329,19 +329,16 @@ class AddonRepository {
             );
         }
 
+        // P3 D1: the copy gets exactly the source's rows. An unassigned source
+        // gives an unassigned copy (before, it got a row from the scope column,
+        // which made it store-wide for a `global` scope).
         if ($copy_assignments) {
-            $assignments = $group['assignments'] ?? [];
-
-            if ($assignments === []) {
-                $this->createAssignment($new_group_id, (string) ($group['scope'] ?? 'global'), null);
-            } else {
-                foreach ($assignments as $assignment) {
-                    $this->createAssignment(
-                        $new_group_id,
-                        (string) ($assignment['target_type'] ?? 'global'),
-                        isset($assignment['target_id']) ? (int) $assignment['target_id'] : null
-                    );
-                }
+            foreach ($group['assignments'] ?? [] as $assignment) {
+                $this->createAssignment(
+                    $new_group_id,
+                    (string) ($assignment['target_type'] ?? ''),
+                    isset($assignment['target_id']) ? (int) $assignment['target_id'] : null
+                );
             }
         }
 
@@ -394,18 +391,14 @@ class AddonRepository {
             );
         }
 
-        $assignments = $parsed['assignments'] ?? [];
-
-        if ($assignments === []) {
-            $this->createAssignment($new_group_id, (string) ($parsed['group']['scope'] ?? 'global'), null);
-        } else {
-            foreach ($assignments as $assignment) {
-                $this->createAssignment(
-                    $new_group_id,
-                    (string) ($assignment['target_type'] ?? 'global'),
-                    isset($assignment['target_id']) ? (int) $assignment['target_id'] : null
-                );
-            }
+        // No assignment means none (P3 I1): the draft is shown nowhere until
+        // someone chooses, instead of falling back to store-wide.
+        foreach ($parsed['assignments'] ?? [] as $assignment) {
+            $this->createAssignment(
+                $new_group_id,
+                (string) ($assignment['target_type'] ?? ''),
+                isset($assignment['target_id']) ? (int) $assignment['target_id'] : null
+            );
         }
 
         $this->invalidateGroupCache($new_group_id);
@@ -692,6 +685,15 @@ class AddonRepository {
             $category_ids
         );
 
+        // "Exclude global add-on groups" on the product: a group matched only
+        // by its `global` row is left out. It reads the assignment row, not the
+        // scope column, so a group made store-wide by default (scope column
+        // "product" + a `global` row, P3 case L2) is hidden too. A group also
+        // assigned to this product or its category still shows.
+        $global_sql = $this->productExcludesGlobalAddons($product_id)
+            ? ''
+            : "OR (a.target_type = 'global')";
+
         $sql = "
             SELECT DISTINCT ag.*
             FROM {$assignments} a
@@ -699,24 +701,14 @@ class AddonRepository {
             WHERE (
                 (a.target_type = 'product' AND a.target_id = %d)
                 OR {$category_sql}
-                OR (a.target_type = 'global')
+                {$global_sql}
             )
             ORDER BY ag.priority ASC, ag.id ASC
         ";
 
         $groups_result = $this->db->getResults($sql, $args) ?? [];
 
-        $formatted = [];
-
-        foreach ($groups_result as $group) {
-            if ($this->productExcludesGlobalAddons($product_id) && (string) ($group->scope ?? '') === 'global') {
-                continue;
-            }
-
-            $formatted[] = $this->formatGroup($group);
-        }
-
-        return $formatted;
+        return array_map(fn (object $group): array => $this->formatGroup($group), $groups_result);
     }
 
     private function productExcludesGlobalAddons(int $product_id): bool {
@@ -890,18 +882,19 @@ class AddonRepository {
             $payload['name'] = sanitize_text_field((string) $overrides['name']);
         }
 
-        if (isset($overrides['scope'])) {
-            $payload['scope'] = sanitize_key((string) $overrides['scope']);
-        }
-
-        if ($payload !== []) {
-            $this->db->update('addon_groups', $payload, ['id' => $new_group_id]);
-        }
-
         $assignments = is_array($overrides['assignments'] ?? null) ? $overrides['assignments'] : [];
 
-        if ($assignments === []) {
-            $scope = sanitize_key((string) ($overrides['scope'] ?? 'global'));
+        // P3 T1: without "assignments" or "scope" the draft has no assignment
+        // and opens on "Specific product" (the template's own scope column is
+        // not a choice the merchant made for this group).
+        $payload['scope'] = isset($overrides['scope'])
+            ? sanitize_key((string) $overrides['scope'])
+            : ($assignments !== [] ? (string) ($assignments[0]['target_type'] ?? 'product') : 'product');
+
+        $this->db->update('addon_groups', $payload, ['id' => $new_group_id]);
+
+        if ($assignments === [] && isset($overrides['scope'])) {
+            $scope = $payload['scope'];
             $this->createAssignment(
                 $new_group_id,
                 $scope,
