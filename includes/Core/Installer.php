@@ -102,6 +102,9 @@ class Installer {
         delete_option('saue_version');
         delete_option('saue_db_version');
         delete_option('saue_wpml_strings_registered');
+        // WooCommerce Product Add-Ons importer: what it created, last report.
+        delete_option('saue_pao_import_map');
+        delete_option('saue_pao_import_report');
         delete_option('saue_remove_data_on_uninstall');
     }
 

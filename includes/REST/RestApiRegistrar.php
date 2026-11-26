@@ -4,8 +4,9 @@
  *
  * Who may call each route (namespace saue/v1):
  *
- * - Store management (add-on groups, templates, import/export, appearance,
- *   product/category lookup, field types): users with `manage_woocommerce`,
+ * - Store management (add-on groups, templates, import/export, the
+ *   WooCommerce Product Add-Ons importer, appearance, product/category
+ *   lookup, field types): users with `manage_woocommerce`,
  *   checked by permissionManageStore().
  * - Order file download: users who can edit shop orders or manage
  *   WooCommerce (OrderUploadController::permissionViewOrderFiles()).
@@ -33,6 +34,7 @@ use SmartAddOns\Core\REST\Controllers\AddonsController;
 use SmartAddOns\Core\REST\Controllers\FieldTypesController;
 use SmartAddOns\Core\REST\Controllers\LookupController;
 use SmartAddOns\Core\REST\Controllers\PricePreviewController;
+use SmartAddOns\Core\REST\Controllers\ProductAddonsImportController;
 use SmartAddOns\Core\REST\Controllers\OrderUploadController;
 use SmartAddOns\Core\REST\Controllers\UploadController;
 use SmartAddOns\Core\REST\Controllers\ValidateAddonsController;
@@ -88,6 +90,7 @@ class RestApiRegistrar {
         $upload       = new UploadController($this->container);
         $order_upload = new OrderUploadController($this->container);
         $appearance   = new AppearanceController($this->container);
+        $pao_import   = new ProductAddonsImportController($this->container);
 
         $id_arg = ['id' => self::idArg()];
 
@@ -143,6 +146,30 @@ class RestApiRegistrar {
 
         register_rest_route($namespace, '/field-types', [
             ['methods' => 'GET', 'callback' => [$field_types, 'index'], 'permission_callback' => [self::class, 'permissionManageStore']],
+        ]);
+
+        // Import from WooCommerce Product Add-Ons: scan reads only; run
+        // writes drafts (importer plan §4).
+        $part_arg = [
+            'type'              => 'string',
+            'enum'              => ['globals', 'products'],
+            'default'           => 'globals',
+            'validate_callback' => 'rest_validate_request_arg',
+        ];
+        $page_arg = [
+            'type'              => 'integer',
+            'minimum'           => 1,
+            'default'           => 1,
+            'validate_callback' => 'rest_validate_request_arg',
+            'sanitize_callback' => 'absint',
+        ];
+
+        register_rest_route($namespace, '/importers/product-addons/scan', [
+            ['methods' => 'GET', 'callback' => [$pao_import, 'scan'], 'permission_callback' => [self::class, 'permissionManageStore'], 'args' => ['part' => $part_arg, 'page' => $page_arg]],
+        ]);
+
+        register_rest_route($namespace, '/importers/product-addons/run', [
+            ['methods' => 'POST', 'callback' => [$pao_import, 'run'], 'permission_callback' => [self::class, 'permissionManageStore'], 'args' => ['part' => $part_arg, 'page' => $page_arg]],
         ]);
 
         // ── Order files: edit_shop_orders or manage_woocommerce ──────────

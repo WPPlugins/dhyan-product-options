@@ -3,7 +3,7 @@
  * Plugin Name:       Dhyan Product Options for WooCommerce
  * Plugin URI:        https://dhyansoftware.com/smart-addons/
  * Description:       Add custom product options to WooCommerce products: text, dropdowns, checkboxes, image swatches, dates and file uploads, with conditional logic, fixed or percentage prices and a live price preview on the product page.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.6
  * Requires PHP:      8.0
  * Author:            Dhyan Software
@@ -12,7 +12,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       dhyan-product-options
  * WC requires at least: 9.5
- * WC tested up to:      11.2.1
+ * WC tested up to:      11.3
  * Requires Plugins:  woocommerce
  *
  * @package SmartAddOns\Core
@@ -49,7 +49,7 @@ if (defined('SAUE_CORE_VERSION')) {
     return;
 }
 
-define('SAUE_CORE_VERSION', '1.1.0');
+define('SAUE_CORE_VERSION', '1.2.0');
 define('SAUE_CORE_API', 1);
 define('SAUE_CORE_FILE', __FILE__);
 define('SAUE_CORE_DIR', plugin_dir_path(__FILE__));

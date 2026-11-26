@@ -12,7 +12,7 @@ import {
 	SelectControl,
 } from '@wordpress/components';
 import GroupEditor from './GroupEditor';
-import ImportExportModal from './ImportExportModal';
+import ImportExportModal, { productAddonsImportAvailable } from './ImportExportModal';
 import TemplatePickerModal from './TemplatePickerModal';
 import StarterGroups from './StarterGroups';
 import AdminShell from '../ui/AdminShell';
@@ -99,6 +99,7 @@ const AddonBuilder = () => {
 	const [ notice, setNotice ] = useState( null );
 	const [ editing, setEditing ] = useState( null );
 	const [ importOpen, setImportOpen ] = useState( false );
+	const [ importTab, setImportTab ] = useState( 'json' );
 	const [ templateOpen, setTemplateOpen ] = useState( false );
 	const [ pendingDelete, setPendingDelete ] = useState( null );
 	const [ deleting, setDeleting ] = useState( false );
@@ -143,6 +144,24 @@ const AddonBuilder = () => {
 	const startFrom = ( starter ) => {
 		setNotice( null );
 		openEditor( starter ? starter.group() : emptyGroup(), starter ? starter.title : null );
+	};
+
+	const openImport = ( tab = 'json' ) => {
+		setImportTab( tab );
+		setImportOpen( true );
+	};
+
+	// A draft made by the Product Add-Ons importer, opened from its report.
+	const openImportedGroup = async ( groupId ) => {
+		try {
+			const response = await apiFetch( { path: `/saue/v1/addons/${ groupId }` } );
+
+			if ( response?.group ) {
+				openEditor( response.group );
+			}
+		} catch ( error ) {
+			setNotice( { type: 'error', message: error?.message || __( 'The add-on group could not be loaded.', 'dhyan-product-options' ) } );
+		}
 	};
 
 	const closeEditor = () => {
@@ -596,8 +615,8 @@ const AddonBuilder = () => {
 				description={ __( 'Build conditional add-on groups with per-option pricing for WooCommerce product pages.', 'dhyan-product-options' ) }
 				actions={ (
 					<>
-						<Button variant="secondary" onClick={ () => setImportOpen( true ) }>
-							{ __( 'Import JSON', 'dhyan-product-options' ) }
+						<Button variant="secondary" onClick={ () => openImport() }>
+							{ productAddonsImportAvailable() ? __( 'Import', 'dhyan-product-options' ) : __( 'Import JSON', 'dhyan-product-options' ) }
 						</Button>
 						<Button variant="secondary" onClick={ () => setTemplateOpen( true ) }>
 							{ __( 'From template', 'dhyan-product-options' ) }
@@ -634,9 +653,14 @@ const AddonBuilder = () => {
 					<StarterGroups withBlank onUse={ startFrom } />
 					<p className="saue-first-group__footer">
 						<span>{ __( 'Example prices are in your store currency. Check them before you save.', 'dhyan-product-options' ) }</span>
-						<Button variant="link" onClick={ () => setImportOpen( true ) }>
+						<Button variant="link" onClick={ () => openImport() }>
 							{ __( 'Import a group from a JSON file', 'dhyan-product-options' ) }
 						</Button>
+						{ productAddonsImportAvailable() && (
+							<Button variant="link" onClick={ () => openImport( 'product-addons' ) }>
+								{ __( 'Import from WooCommerce Product Add-Ons', 'dhyan-product-options' ) }
+							</Button>
+						) }
 						<ExternalLink href={ demoUrl() }>
 							{ __( 'See an example on our demo store', 'dhyan-product-options' ) }
 						</ExternalLink>
@@ -898,6 +922,9 @@ const AddonBuilder = () => {
 				isOpen={ importOpen }
 				onClose={ () => setImportOpen( false ) }
 				onImported={ handleImported }
+				initialTab={ importTab }
+				onGroupsChanged={ loadGroups }
+				onOpenGroup={ openImportedGroup }
 			/>
 			<TemplatePickerModal
 				isOpen={ templateOpen }

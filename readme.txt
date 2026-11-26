@@ -2,9 +2,9 @@
 Contributors: dhyansoftware
 Tags: woocommerce, product add-ons, product options, custom fields, file upload
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Add custom options to WooCommerce products: text, swatches, dates and file uploa
 
 == Description ==
 
-Dhyan Product Options lets WooCommerce shoppers personalize what they buy: engraving text, a size dropdown, a color swatch, a delivery date or their own artwork file. Each option can add a fixed or percentage price, fields can show or hide based on earlier answers, and the product page shows the new total before the shopper adds the product to the cart. File uploads, conditional logic and live price totals are all included in the free plugin.
+Dhyan Product Options lets WooCommerce shoppers personalize what they buy: engraving text, a size dropdown, a color swatch, a delivery date or their own artwork file. Each option can add a fixed or percentage price, fields can show or hide based on earlier answers, and the product page shows the new total before the shopper adds the product to the cart. File uploads, conditional logic and live price totals are all included in the free plugin. Moving from WooCommerce Product Add-Ons? The built-in importer copies its groups and fields into drafts and lists everything that will differ before it saves anything.
 
 **Try it first:** click **Live Preview** at the top of this page to open a demo store in your browser. [Documentation](https://dhyansoftware.com/docs/smart-addons/) | [What Pro adds](https://dhyansoftware.com/smart-addons/)
 
@@ -57,6 +57,7 @@ Ten field types:
 
 * Duplicate a group, save it as a template, and create new groups from templates.
 * Export a group to a file and import it on another store.
+* Import option groups from WooCommerce Product Add-Ons (headings and quantity fields are not imported).
 * Group, field and option texts can be translated with WPML or Polylang string translation.
 
 = Dhyan Product Options Pro =
@@ -138,6 +139,10 @@ Yes. The shopper's choices and the add-on prices appear in both the classic and 
 
 Yes. A group can be assigned to a single product, to all products in a category, or to the whole store. A product can show several groups.
 
+= Can I import my add-ons from WooCommerce Product Add-Ons? =
+
+Yes, from version 1.2.0. Keep WooCommerce Product Add-Ons (6.9.0 or newer) active, then go to Dhyan Product Options > Add-On Groups > Import and choose "From WooCommerce Product Add-Ons". A scan shows what carries over before anything is saved, every group is imported as a draft, and Product Add-Ons itself is not changed. Quantity and heading fields are not imported, and a few settings carry over with a difference; the import report lists each one. See https://dhyansoftware.com/docs/smart-addons/import-from-woocommerce-product-add-ons/ for details.
+
 = Which files can shoppers upload? =
 
 You choose per field: images (JPG, PNG, GIF, WebP), documents (PDF, Word, Excel, CSV, TXT, RTF, ZIP) or both. The default size limit is 5 MB per file and can be raised to 50 MB, up to your server's upload limit. Each file is checked against its extension and its real contents before it is saved.
@@ -176,6 +181,10 @@ Please do not post security issues in the public support forum. Email security r
 
 == Changelog ==
 
+= 1.2.0 =
+* New: import option groups from WooCommerce Product Add-Ons (version 6.9.0 or newer, while it is active), under Add-on groups → Import. A scan shows beforehand what will and will not carry over; every group arrives as a draft; groups that apply to all products there stay unassigned unless you tick them; running it again skips what is already imported. Headings and quantity fields are not imported. Product Add-Ons itself is not changed.
+* Developers: new REST routes GET /saue/v1/importers/product-addons/scan and POST /saue/v1/importers/product-addons/run (manage_woocommerce).
+
 = 1.1.0 =
 * Option groups now need a product, a category or "All products" chosen on purpose. A group with nothing chosen is never shown and cannot be made live.
 * New option groups start on one product. The product and category fields search as you type, so any product in the store can be chosen.
@@ -201,6 +210,9 @@ Please do not post security issues in the public support forum. Email security r
 * First release on WordPress.org.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds an importer for WooCommerce Product Add-Ons groups. Every imported group is saved as a draft for you to review.
 
 = 1.1.0 =
 Every group now needs a product, a category or a confirmed "All products". Older groups that applied store-wide keep showing and are badged in the list for you to confirm. Cart prices now follow later price changes.

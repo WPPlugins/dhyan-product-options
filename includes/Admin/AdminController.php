@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace SmartAddOns\Core\Admin;
 
 use SmartAddOns\Core\Core\LegacyRuntime;
+use SmartAddOns\Core\Importers\ProductAddons\ProductAddonsSource;
 
 defined('ABSPATH') || exit;
 
@@ -373,6 +374,10 @@ class AdminController {
             'showProInfo'  => $this->showProInfo(),
             // No customer-portal URL: only Pro has licences, so Pro adds
             // appPortalUrl through this filter (D-14A S5).
+            // "From WooCommerce Product Add-Ons" tab in Import (importer plan
+            // §4.1): only while that extension is active; its scan checks the
+            // extension's REST API v2.
+            'productAddonsImport' => ProductAddonsSource::extensionActive(),
             'pluginUrl'    => SAUE_CORE_URL,
             'menu'         => $this->navItems(),
         ];

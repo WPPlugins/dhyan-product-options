@@ -75,6 +75,13 @@ export const coreHelpContent = () => {
 				view: 'appearance',
 				linkLabel: __( 'Go to Appearance', 'dhyan-product-options' ),
 			},
+			// Importer plan §4.2: the import reads the extension's REST API v2.
+			{
+				title: __( 'Coming from WooCommerce Product Add-Ons?', 'dhyan-product-options' ),
+				body: __( 'Import its groups as drafts from Add-on groups → Import → From WooCommerce Product Add-Ons. To import from WooCommerce Product Add-Ons, keep it active (version 6.9.0 or newer) until the import is done. Headings and quantity fields are not imported.', 'dhyan-product-options' ),
+				view: 'dashboard',
+				linkLabel: __( 'Go to Add-on groups', 'dhyan-product-options' ),
+			},
 		],
 		notices: [],
 	};

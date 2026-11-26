@@ -543,6 +543,73 @@ body.saue-admin-page .wrap.saue-admin > h1 {
 	margin-top: 1rem;
 }
 
+.saue-admin .saue-import-modal__tabs {
+	margin-bottom: 1rem;
+}
+
+/* ── Import from WooCommerce Product Add-Ons ── */
+.saue-admin .saue-pao-import__summary {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.25rem 1rem;
+	margin: 1rem 0;
+}
+
+.saue-admin .saue-pao-import__summary dt {
+	font-weight: 600;
+}
+
+.saue-admin .saue-pao-import__summary dd {
+	margin: 0;
+}
+
+.saue-admin .saue-pao-import__choices {
+	margin: 1rem 0;
+	padding: 0;
+	border: 0;
+}
+
+.saue-admin .saue-pao-import__choices legend {
+	margin-bottom: 0.5rem;
+}
+
+.saue-admin .saue-pao-import__details {
+	margin: 1rem 0;
+}
+
+.saue-admin .saue-pao-import__details summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.saue-admin .saue-pao-import__lines {
+	max-height: 18rem;
+	margin: 0.5rem 0 0;
+	padding-left: 1.25rem;
+	overflow-y: auto;
+	list-style: disc;
+}
+
+.saue-admin .saue-pao-import__line.is-no {
+	color: var(--saue-ui-danger-text);
+}
+
+.saue-admin .saue-pao-import__steps {
+	padding-left: 1.25rem;
+	list-style: decimal;
+}
+
+.saue-admin .saue-pao-import__heading {
+	margin: 1rem 0 0.5rem;
+	font-size: 14px;
+}
+
+@media (max-width: 600px) {
+	.saue-admin .saue-pao-import__summary {
+		grid-template-columns: 1fr;
+	}
+}
+
 .saue-admin .components-modal__content .components-textarea-control__input {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 	font-size: 12px;

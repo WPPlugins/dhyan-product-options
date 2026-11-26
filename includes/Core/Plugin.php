@@ -23,6 +23,7 @@ use SmartAddOns\Core\Extensions\PriceTypes\PriceTypeRegistry;
 use SmartAddOns\Core\Extensions\AuthoringGuard;
 use SmartAddOns\Core\Fields\FieldTypeRegistry;
 use SmartAddOns\Core\Fields\Types\FileFieldType;
+use SmartAddOns\Core\Importers\ProductAddons as PAO;
 use SmartAddOns\Core\Privacy\PrivacyHooks;
 use SmartAddOns\Core\Upload\OrderUploadDownloader;
 use SmartAddOns\Core\Upload\OrderUploadReferences;
@@ -252,6 +253,20 @@ class Plugin {
             AuthoringGuard::class,
             fn (Container $c): AuthoringGuard => new AuthoringGuard(
                 ...$c->make(AuthoringPolicyRegistry::class)->all()
+            )
+        );
+        // Import from WooCommerce Product Add-Ons (importer plan, 2026-11-25).
+        $this->container->singleton(
+            PAO\ProductAddonsImporter::class,
+            fn (Container $c): PAO\ProductAddonsImporter => new PAO\ProductAddonsImporter(
+                new PAO\ProductAddonsSource(),
+                new PAO\ProductAddonsMapper(),
+                $c->make(GroupExchange::class),
+                $c->make(AddonValidator::class),
+                $c->make(AssignmentRules::class),
+                $c->make(AddonRepository::class),
+                new PAO\ProductAddonsImportMap(),
+                $c->make(AuthoringGuard::class)
             )
         );
         $this->container->singleton(
